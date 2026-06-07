@@ -1,0 +1,1362 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>KIMON · Aprendo a Leer</title>
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;700;800;900&family=Righteous&display=swap" rel="stylesheet">
+<style>
+:root{
+  --sky:#0F172A; --sky2:#1E293B;
+  --gold:#FFD166; --coral:#FF6B6B; --mint:#4ECDC4;
+  --lavender:#A78BFA; --lime:#86EFAC;
+  --card:#1E293B; --card2:#263548;
+  --text:#F1F5F9; --muted:#94A3B8;
+  --r:20px; --sh:0 8px 32px rgba(0,0,0,.35);
+}
+*{margin:0;padding:0;box-sizing:border-box;}
+html{scroll-behavior:smooth;}
+body{
+  font-family:'Nunito',sans-serif;
+  background:var(--sky);
+  color:var(--text);
+  min-height:100vh;
+  overflow-x:hidden;
+}
+
+/* STARS BACKGROUND */
+body::before{
+  content:'';position:fixed;inset:0;z-index:0;
+  background:
+    radial-gradient(ellipse at 20% 10%, rgba(167,139,250,.15) 0%, transparent 50%),
+    radial-gradient(ellipse at 80% 90%, rgba(78,205,196,.12) 0%, transparent 50%),
+    radial-gradient(ellipse at 60% 40%, rgba(255,209,102,.06) 0%, transparent 40%);
+  pointer-events:none;
+}
+
+/* ── KIMON MASCOT ── */
+.kimon-face{
+  width:56px;height:56px;border-radius:50%;
+  background:linear-gradient(135deg,var(--gold),#FF8E53);
+  display:flex;align-items:center;justify-content:center;
+  font-size:1.8rem;flex-shrink:0;
+  box-shadow:0 0 20px rgba(255,209,102,.4);
+  animation:bob 3s ease-in-out infinite;
+}
+@keyframes bob{0%,100%{transform:translateY(0);}50%{transform:translateY(-6px);}}
+
+/* ── NAV ── */
+nav{
+  position:sticky;top:0;z-index:300;
+  background:rgba(15,23,42,.92);
+  backdrop-filter:blur(16px);
+  border-bottom:2px solid rgba(255,209,102,.2);
+  padding:0 16px;
+  display:flex;align-items:center;gap:6px;
+  height:62px;
+}
+.nav-logo{
+  font-family:'Righteous',cursive;
+  font-size:1.6rem;
+  background:linear-gradient(90deg,var(--gold),var(--coral));
+  -webkit-background-clip:text;-webkit-text-fill-color:transparent;
+  margin-right:10px;letter-spacing:2px;
+}
+.nb{
+  background:transparent;border:2px solid transparent;
+  border-radius:50px;padding:6px 14px;
+  font-family:'Nunito',sans-serif;font-weight:800;font-size:.82rem;
+  cursor:pointer;color:var(--muted);transition:all .2s;white-space:nowrap;
+}
+.nb:hover,.nb.on{background:rgba(255,209,102,.15);border-color:var(--gold);color:var(--gold);}
+.stars-pill{
+  margin-left:auto;background:rgba(255,209,102,.12);
+  border:2px solid rgba(255,209,102,.3);border-radius:50px;
+  padding:5px 14px;font-weight:900;font-size:.9rem;color:var(--gold);
+  white-space:nowrap;
+}
+
+/* ── SECTIONS ── */
+section{display:none;padding:24px 16px 80px;position:relative;z-index:1;max-width:1060px;margin:0 auto;}
+section.on{display:block;}
+
+/* ── HERO ── */
+.hero{text-align:center;padding:50px 20px 30px;}
+.hero-badge{
+  display:inline-block;background:rgba(255,209,102,.12);
+  border:2px solid rgba(255,209,102,.3);border-radius:50px;
+  padding:6px 20px;font-size:.8rem;font-weight:800;color:var(--gold);
+  margin-bottom:20px;letter-spacing:1px;text-transform:uppercase;
+}
+.hero h1{
+  font-family:'Righteous',cursive;font-size:4rem;
+  background:linear-gradient(135deg,var(--gold) 0%,var(--coral) 50%,var(--lavender) 100%);
+  -webkit-background-clip:text;-webkit-text-fill-color:transparent;
+  margin-bottom:12px;line-height:1;
+}
+.hero p{color:var(--muted);font-size:1.1rem;max-width:460px;margin:0 auto 30px;}
+.hero-grid{
+  display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));
+  gap:14px;margin-top:10px;
+}
+.hcard{
+  background:var(--card2);border:2px solid rgba(255,255,255,.06);
+  border-radius:var(--r);padding:24px 18px;text-align:center;
+  cursor:pointer;transition:all .25s;position:relative;overflow:hidden;
+}
+.hcard::before{content:'';position:absolute;inset:0;opacity:0;transition:opacity .25s;
+  background:linear-gradient(135deg,rgba(255,209,102,.08),rgba(255,107,107,.06));}
+.hcard:hover{transform:translateY(-6px);box-shadow:0 20px 40px rgba(0,0,0,.4);border-color:rgba(255,209,102,.3);}
+.hcard:hover::before{opacity:1;}
+.hcard .ico{font-size:2.8rem;display:block;margin-bottom:10px;}
+.hcard .ht{font-family:'Righteous',cursive;font-size:1.1rem;color:var(--text);margin-bottom:4px;}
+.hcard .hd{font-size:.8rem;color:var(--muted);}
+.hcard .hbadge{
+  position:absolute;top:10px;right:10px;
+  background:var(--gold);color:#1a1a1a;
+  font-size:.65rem;font-weight:900;border-radius:50px;
+  padding:2px 8px;
+}
+
+/* ── METODOLOGÍA BANNER ── */
+.metodo-strip{
+  background:linear-gradient(135deg,rgba(167,139,250,.15),rgba(78,205,196,.1));
+  border:2px solid rgba(167,139,250,.25);border-radius:var(--r);
+  padding:20px 24px;margin-bottom:28px;display:flex;align-items:center;gap:16px;
+  flex-wrap:wrap;
+}
+.metodo-strip .mt{font-family:'Righteous',cursive;font-size:1rem;color:var(--lavender);margin-bottom:4px;}
+.metodo-strip p{font-size:.85rem;color:var(--muted);}
+.metodo-steps{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px;}
+.ms{background:rgba(255,255,255,.06);border-radius:50px;padding:4px 14px;font-size:.75rem;font-weight:800;color:var(--mint);}
+
+/* ── LEVEL PILLS ── */
+.lpills{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:18px;}
+.lp{
+  background:var(--card2);border:2px solid rgba(255,255,255,.08);
+  border-radius:50px;padding:7px 18px;
+  font-weight:800;font-size:.82rem;cursor:pointer;transition:all .2s;color:var(--muted);
+}
+.lp.on{border-color:var(--gold);color:var(--gold);background:rgba(255,209,102,.1);}
+
+/* ── SECTION TITLE ── */
+.stitle{font-family:'Righteous',cursive;font-size:1.7rem;color:var(--text);margin-bottom:4px;}
+.ssub{color:var(--muted);font-size:.9rem;margin-bottom:20px;}
+
+/* ── CARDS ── */
+.cgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(118px,1fr));gap:12px;}
+.sc{
+  aspect-ratio:1;border-radius:16px;display:flex;flex-direction:column;
+  align-items:center;justify-content:center;cursor:pointer;
+  transition:transform .2s,box-shadow .2s;position:relative;overflow:hidden;
+}
+.sc:hover{transform:scale(1.07) rotate(2deg);box-shadow:0 12px 30px rgba(0,0,0,.5);}
+.sc .ss{font-family:'Righteous',cursive;font-size:2.4rem;line-height:1;color:white;text-shadow:0 2px 8px rgba(0,0,0,.25);z-index:2;}
+.sc .sw{font-size:.68rem;font-weight:800;color:rgba(255,255,255,.85);margin-top:4px;z-index:2;}
+.sc .se{position:absolute;bottom:7px;right:9px;font-size:1.2rem;z-index:2;}
+.sc::before{content:'';position:absolute;width:90px;height:90px;border-radius:50%;
+  background:rgba(255,255,255,.1);top:-25px;left:-25px;}
+.sc.flip .ss,.sc.flip .se{display:none;}
+.sc.flip .sw{font-size:.95rem;color:white;margin:0;}
+.sc.flip::after{content:'✓';position:absolute;top:8px;right:10px;font-size:1rem;color:rgba(255,255,255,.7);}
+
+/* gradients */
+.g0{background:linear-gradient(135deg,#FF6B6B,#FF8E53);}
+.g1{background:linear-gradient(135deg,#4ECDC4,#14B8A6);}
+.g2{background:linear-gradient(135deg,#A78BFA,#7C3AED);}
+.g3{background:linear-gradient(135deg,#3B82F6,#1D4ED8);}
+.g4{background:linear-gradient(135deg,#F59E0B,#D97706);}
+.g5{background:linear-gradient(135deg,#10B981,#059669);}
+.g6{background:linear-gradient(135deg,#EF4444,#B91C1C);}
+.g7{background:linear-gradient(135deg,#8B5CF6,#6D28D9);}
+.g8{background:linear-gradient(135deg,#EC4899,#BE185D);}
+.g9{background:linear-gradient(135deg,#06B6D4,#0891B2);}
+.g10{background:linear-gradient(135deg,#F97316,#C2410C);}
+.g11{background:linear-gradient(135deg,#22C55E,#15803D);}
+.g12{background:linear-gradient(135deg,#F43F5E,#BE123C);}
+.g13{background:linear-gradient(135deg,#0EA5E9,#0369A1);}
+.g14{background:linear-gradient(135deg,#D946EF,#A21CAF);}
+.g15{background:linear-gradient(135deg,#FB923C,#EA580C);}
+.g16{background:linear-gradient(135deg,#6366F1,#4338CA);}
+.g17{background:linear-gradient(135deg,#84CC16,#4D7C0F);}
+.g18{background:linear-gradient(135deg,#F472B6,#DB2777);}
+.g19{background:linear-gradient(135deg,#34D399,#059669);}
+
+/* ── STORIES ── */
+.story-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:14px;margin-bottom:24px;}
+.scard{
+  background:var(--card2);border:2px solid rgba(255,255,255,.06);
+  border-radius:var(--r);padding:20px 16px;cursor:pointer;
+  transition:all .22s;text-align:center;
+}
+.scard:hover{border-color:var(--mint);transform:translateY(-4px);box-shadow:0 12px 30px rgba(0,0,0,.4);}
+.scard .se{font-size:2.5rem;display:block;margin-bottom:8px;}
+.scard .st{font-family:'Righteous',cursive;font-size:.95rem;color:var(--text);line-height:1.3;margin-bottom:6px;}
+.scard .sl{font-size:.72rem;color:var(--muted);}
+.scard .sdiff{display:inline-block;border-radius:50px;padding:2px 10px;font-size:.68rem;font-weight:800;margin-top:6px;}
+.diff1{background:rgba(134,239,172,.15);color:var(--lime);}
+.diff2{background:rgba(255,209,102,.15);color:var(--gold);}
+.diff3{background:rgba(239,68,68,.15);color:#FCA5A5;}
+
+/* STORY READER */
+.story-reader{
+  background:var(--card2);border:2px solid rgba(255,255,255,.06);
+  border-radius:var(--r);padding:32px 28px;display:none;
+}
+.story-reader.on{display:block;}
+.story-title{font-family:'Righteous',cursive;font-size:1.8rem;color:var(--gold);margin-bottom:6px;}
+.story-meta{font-size:.8rem;color:var(--muted);margin-bottom:20px;}
+.story-body{line-height:2.1;font-size:1.1rem;color:var(--text);}
+.story-body p{margin-bottom:14px;}
+.hl{background:rgba(255,209,102,.25);border-radius:5px;padding:1px 5px;color:var(--gold);font-weight:900;}
+.hl2{background:rgba(78,205,196,.2);border-radius:5px;padding:1px 5px;color:var(--mint);font-weight:900;}
+.hl3{background:rgba(167,139,250,.2);border-radius:5px;padding:1px 5px;color:var(--lavender);font-weight:900;}
+.story-progress{
+  height:6px;background:rgba(255,255,255,.08);border-radius:99px;overflow:hidden;
+  margin:20px 0;
+}
+.story-progress-fill{height:100%;border-radius:99px;background:linear-gradient(90deg,var(--gold),var(--coral));transition:width .5s;}
+
+/* STORY QUIZ at end */
+.story-qs{margin-top:32px;border-top:2px solid rgba(255,255,255,.06);padding-top:28px;}
+.story-qs h3{font-family:'Righteous',cursive;font-size:1.3rem;color:var(--lavender);margin-bottom:18px;}
+.sq{background:rgba(255,255,255,.04);border-radius:14px;padding:18px;margin-bottom:14px;}
+.sq .sqq{font-size:1rem;font-weight:800;margin-bottom:12px;color:var(--text);}
+.sq-opts{display:grid;grid-template-columns:1fr 1fr;gap:8px;}
+.sqo{
+  background:rgba(255,255,255,.05);border:2px solid rgba(255,255,255,.08);
+  border-radius:10px;padding:10px 8px;font-weight:800;font-size:.9rem;
+  cursor:pointer;transition:all .18s;color:var(--text);
+}
+.sqo:hover{background:rgba(167,139,250,.15);border-color:var(--lavender);}
+.sqo.ok{background:rgba(78,205,196,.15);border-color:var(--mint);color:var(--mint);}
+.sqo.bad{background:rgba(239,68,68,.12);border-color:#EF4444;color:#FCA5A5;}
+.sq-fb{font-size:.85rem;font-weight:800;margin-top:8px;min-height:20px;}
+.story-back{
+  background:rgba(255,255,255,.07);border:2px solid rgba(255,255,255,.1);
+  border-radius:50px;padding:10px 24px;font-weight:800;
+  cursor:pointer;color:var(--muted);transition:all .2s;margin-top:20px;
+}
+.story-back:hover{background:rgba(255,255,255,.12);color:var(--text);}
+.story-score{
+  background:linear-gradient(135deg,rgba(255,209,102,.15),rgba(255,107,107,.1));
+  border:2px solid rgba(255,209,102,.25);border-radius:var(--r);
+  padding:20px;text-align:center;margin-top:20px;
+}
+.story-score h4{font-family:'Righteous',cursive;font-size:1.4rem;color:var(--gold);}
+
+/* ── GAMES ── */
+.games-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:16px;margin-bottom:24px;}
+.gcard{
+  background:var(--card2);border:2px solid rgba(255,255,255,.06);
+  border-radius:var(--r);padding:24px 18px;cursor:pointer;
+  transition:all .22s;text-align:center;position:relative;overflow:hidden;
+}
+.gcard::before{content:'';position:absolute;inset:0;opacity:0;transition:opacity .25s;
+  background:radial-gradient(circle at center,rgba(255,209,102,.07),transparent);}
+.gcard:hover{border-color:var(--coral);transform:translateY(-5px);box-shadow:0 16px 36px rgba(0,0,0,.4);}
+.gcard:hover::before{opacity:1;}
+.gcard .ge{font-size:3rem;display:block;margin-bottom:10px;}
+.gcard .gt{font-family:'Righteous',cursive;font-size:1.1rem;color:var(--text);margin-bottom:4px;}
+.gcard .gd{font-size:.8rem;color:var(--muted);}
+
+/* GAME AREA */
+.game-area{background:var(--card2);border:2px solid rgba(255,255,255,.06);border-radius:var(--r);padding:28px 20px;display:none;}
+.game-area.on{display:block;}
+.game-header{display:flex;align-items:center;gap:12px;margin-bottom:20px;}
+.game-header h3{font-family:'Righteous',cursive;font-size:1.4rem;color:var(--text);}
+.game-back{background:rgba(255,255,255,.07);border:2px solid rgba(255,255,255,.1);
+  border-radius:50px;padding:7px 18px;font-weight:800;font-size:.82rem;
+  cursor:pointer;color:var(--muted);transition:all .2s;}
+.game-back:hover{color:var(--text);}
+
+/* ROMPECABEZAS */
+.puzzle-area{text-align:center;}
+.puzzle-word{font-family:'Righteous',cursive;font-size:2rem;color:var(--gold);margin-bottom:6px;min-height:50px;letter-spacing:4px;}
+.puzzle-hint{font-size:2.5rem;margin-bottom:20px;}
+.puzzle-slots{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-bottom:24px;}
+.pslot{
+  width:70px;height:70px;border-radius:12px;
+  border:3px dashed rgba(255,255,255,.2);
+  display:flex;align-items:center;justify-content:center;
+  font-family:'Righteous',cursive;font-size:1.6rem;color:var(--text);
+  transition:all .2s;
+}
+.pslot.filled{border-style:solid;border-color:var(--mint);background:rgba(78,205,196,.12);}
+.pslot.wrong-slot{border-color:var(--coral);background:rgba(255,107,107,.1);}
+.puzzle-tiles{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;}
+.ptile{
+  width:70px;height:70px;border-radius:12px;cursor:pointer;
+  display:flex;align-items:center;justify-content:center;
+  font-family:'Righteous',cursive;font-size:1.5rem;color:white;
+  transition:transform .18s,box-shadow .18s;
+  user-select:none;
+}
+.ptile:hover{transform:scale(1.1);box-shadow:0 8px 20px rgba(0,0,0,.4);}
+.ptile.used{opacity:.3;cursor:default;transform:none;}
+
+/* SOPA DE LETRAS */
+.soup-container{display:flex;gap:24px;flex-wrap:wrap;justify-content:center;}
+.soup-grid{display:grid;gap:2px;}
+.soup-cell{
+  width:36px;height:36px;display:flex;align-items:center;justify-content:center;
+  font-family:'Righteous',cursive;font-size:1rem;cursor:pointer;
+  border-radius:6px;border:2px solid transparent;transition:all .15s;
+  background:rgba(255,255,255,.04);color:var(--text);
+  user-select:none;
+}
+.soup-cell:hover{background:rgba(255,209,102,.1);border-color:rgba(255,209,102,.2);}
+.soup-cell.selected{background:rgba(255,209,102,.25);border-color:var(--gold);color:var(--gold);}
+.soup-cell.found{background:rgba(78,205,196,.2);border-color:var(--mint);color:var(--mint);}
+.soup-words{display:flex;flex-direction:column;gap:8px;min-width:140px;}
+.sw-item{font-weight:800;font-size:.9rem;color:var(--muted);transition:all .2s;}
+.sw-item.found{color:var(--mint);text-decoration:line-through;}
+
+/* ORDENAR SÍLABAS */
+.order-area{text-align:center;}
+.order-hint{font-size:3rem;margin:10px 0;}
+.order-clue{font-size:.9rem;color:var(--muted);margin-bottom:20px;}
+.order-slots{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-bottom:20px;}
+.oslot{
+  min-width:80px;height:60px;border-radius:12px;
+  border:3px dashed rgba(255,255,255,.15);
+  display:flex;align-items:center;justify-content:center;padding:0 10px;
+  font-family:'Righteous',cursive;font-size:1.4rem;color:var(--text);
+  transition:all .2s;
+}
+.oslot.filled{border-style:solid;border-color:var(--lavender);background:rgba(167,139,250,.1);}
+.order-opts{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;}
+.otile{
+  min-width:80px;height:60px;border-radius:12px;cursor:pointer;
+  display:flex;align-items:center;justify-content:center;padding:0 12px;
+  font-family:'Righteous',cursive;font-size:1.4rem;color:white;
+  transition:transform .18s;
+}
+.otile:hover{transform:scale(1.08);}
+.otile.used{opacity:.3;cursor:default;transform:none;}
+
+/* COMPLETAR */
+.complete-area{text-align:center;}
+.complete-word{font-family:'Righteous',cursive;font-size:2.5rem;color:var(--text);margin:16px 0;letter-spacing:4px;}
+.complete-blank{color:var(--gold);border-bottom:3px solid var(--gold);min-width:60px;display:inline-block;}
+.complete-opts{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:20px;}
+.copt{
+  border-radius:12px;padding:12px 20px;cursor:pointer;
+  font-family:'Righteous',cursive;font-size:1.3rem;color:white;
+  transition:transform .18s,box-shadow .18s;
+}
+.copt:hover{transform:scale(1.08);box-shadow:0 8px 20px rgba(0,0,0,.4);}
+.copt.ok{box-shadow:0 0 0 3px var(--mint);}
+.copt.bad{box-shadow:0 0 0 3px var(--coral);opacity:.6;}
+
+/* MEMORIA */
+.memory-grid{display:grid;gap:10px;justify-content:center;}
+.mcard{
+  aspect-ratio:1;border-radius:12px;cursor:pointer;
+  display:flex;align-items:center;justify-content:center;
+  font-family:'Righteous',cursive;font-size:1.2rem;
+  background:var(--card2);border:2px solid rgba(255,255,255,.1);
+  transition:all .3s;user-select:none;color:transparent;
+  min-width:70px;min-height:70px;
+}
+.mcard .mfront{opacity:0;transition:opacity .3s;font-size:1.4rem;}
+.mcard.revealed .mfront{opacity:1;color:white;}
+.mcard.revealed{background:rgba(167,139,250,.2);border-color:var(--lavender);}
+.mcard.matched{background:rgba(78,205,196,.2);border-color:var(--mint);}
+.mcard.matched .mfront{color:var(--mint);}
+
+/* QUIZ SECTION */
+.qz-types{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:20px;}
+.qzt{background:var(--card2);border:2px solid rgba(255,255,255,.08);border-radius:50px;
+  padding:7px 18px;font-weight:800;font-size:.82rem;cursor:pointer;transition:all .2s;color:var(--muted);}
+.qzt.on{background:rgba(167,139,250,.15);border-color:var(--lavender);color:var(--lavender);}
+.qz-prog{height:8px;background:rgba(255,255,255,.06);border-radius:99px;overflow:hidden;margin-bottom:20px;}
+.qz-fill{height:100%;border-radius:99px;background:linear-gradient(90deg,var(--lavender),var(--coral));transition:width .4s;}
+.qz-card{background:var(--card2);border:2px solid rgba(255,255,255,.06);border-radius:var(--r);
+  padding:32px 24px;text-align:center;max-width:580px;margin:0 auto;}
+.qz-n{font-size:.8rem;color:var(--muted);margin-bottom:6px;}
+.qz-q{font-family:'Righteous',cursive;font-size:1.35rem;color:var(--text);margin-bottom:6px;line-height:1.3;}
+.qz-emoji{font-size:3.5rem;display:block;margin:12px 0;}
+.qz-opts{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:16px;}
+.qzo{
+  background:rgba(255,255,255,.05);border:2px solid rgba(255,255,255,.08);
+  border-radius:14px;padding:12px 8px;font-family:'Righteous',cursive;font-size:1.1rem;
+  cursor:pointer;transition:all .2s;color:var(--text);
+}
+.qzo:hover{background:rgba(167,139,250,.15);border-color:var(--lavender);}
+.qzo.ok{background:rgba(78,205,196,.15);border-color:var(--mint);color:var(--mint);}
+.qzo.bad{background:rgba(239,68,68,.12);border-color:#EF4444;color:#FCA5A5;}
+.qz-fb{margin-top:12px;font-size:.95rem;font-weight:800;min-height:24px;}
+.qz-result{text-align:center;padding:20px;}
+.qz-result .be{font-size:5rem;display:block;margin-bottom:12px;}
+.qz-result h2{font-family:'Righteous',cursive;font-size:2rem;color:var(--gold);margin-bottom:8px;}
+.btn-gold{
+  background:linear-gradient(135deg,var(--gold),#FF8E53);color:#1a1a1a;
+  border:none;border-radius:50px;padding:12px 36px;
+  font-family:'Righteous',cursive;font-size:1rem;cursor:pointer;
+  transition:all .2s;box-shadow:0 4px 16px rgba(255,209,102,.3);font-weight:900;
+}
+.btn-gold:hover{transform:translateY(-2px);box-shadow:0 8px 24px rgba(255,209,102,.4);}
+
+/* PROGRESO */
+.prog-section{background:var(--card2);border:2px solid rgba(255,255,255,.06);border-radius:var(--r);padding:24px;}
+.prog-bar-wrap{margin-bottom:16px;}
+.prog-label{font-weight:800;font-size:.85rem;color:var(--muted);margin-bottom:6px;display:flex;justify-content:space-between;}
+.prog-bar{height:12px;background:rgba(255,255,255,.06);border-radius:99px;overflow:hidden;}
+.prog-fill{height:100%;border-radius:99px;transition:width 1s;}
+
+/* TOAST */
+.toast{
+  position:fixed;bottom:28px;left:50%;transform:translateX(-50%);
+  background:rgba(30,41,59,.97);color:white;
+  font-weight:900;font-size:1rem;
+  padding:12px 28px;border-radius:50px;
+  border:2px solid rgba(255,209,102,.3);
+  box-shadow:0 8px 24px rgba(0,0,0,.4);
+  z-index:9000;opacity:0;transition:opacity .3s;pointer-events:none;
+}
+.toast.on{opacity:1;}
+
+/* CONFETTI */
+@keyframes fall{0%{transform:translateY(-20px) rotate(0);opacity:1;}100%{transform:translateY(100vh) rotate(720deg);opacity:0;}}
+.cp{position:fixed;top:0;pointer-events:none;z-index:9999;border-radius:2px;animation:fall linear forwards;}
+
+/* PULSE ANIM */
+@keyframes pulse{0%,100%{opacity:1;}50%{opacity:.6;}}
+.pulse{animation:pulse 1.5s ease-in-out infinite;}
+
+@media(max-width:500px){
+  .hero h1{font-size:2.6rem;}
+  .qz-opts{grid-template-columns:1fr;}
+  .sq-opts{grid-template-columns:1fr;}
+  .soup-cell{width:28px;height:28px;font-size:.8rem;}
+}
+@media print{
+  nav,.hero,.metodo-strip,.lpills,.games-grid,.game-area,.qz-types,
+  .story-grid,.story-back,.btn-gold,.toast,.gcard{display:none!important;}
+  body{background:white;color:#000;}
+  .sc{-webkit-print-color-adjust:exact;print-color-adjust:exact;break-inside:avoid;}
+}
+</style>
+</head>
+<body>
+<nav>
+  <div class="kimon-face">🦊</div>
+  <span class="nav-logo">KIMON</span>
+  <button class="nb on" onclick="go('home')">🏠</button>
+  <button class="nb" onclick="go('cards')">🃏 Sílabas</button>
+  <button class="nb" onclick="go('stories')">📖 Cuentos</button>
+  <button class="nb" onclick="go('games')">🎮 Juegos</button>
+  <button class="nb" onclick="go('quiz')">🎯 Pruebas</button>
+  <button class="nb" onclick="go('progress')">📊 Mi Progreso</button><button class="nb" onclick="go('level')">🌟 Mi Nivel</button>
+  <div class="stars-pill">⭐ <span id="sc">0</span></div>
+</nav>
+<div class="toast" id="toast"></div>
+
+<!-- ══════ HOME ══════ -->
+<section id="home" class="on">
+<div class="hero">
+  <div class="hero-badge">🦊 Método Silábico Progresivo</div>
+  <h1>KIMON</h1>
+  <p>Tu compañero para aprender a leer paso a paso, con juegos, cuentos y mucha diversión</p>
+  <div class="hero-grid">
+    <div class="hcard" onclick="go('cards')"><span class="ico">🃏</span><div class="ht">Tarjetas</div><div class="hd">240+ sílabas por nivel</div><div class="hbadge">NUEVO</div></div>
+    <div class="hcard" onclick="go('stories')"><span class="ico">📖</span><div class="ht">Cuentos</div><div class="hd">12 cuentos largos con preguntas</div></div>
+    <div class="hcard" onclick="go('games')"><span class="ico">🎮</span><div class="ht">Juegos</div><div class="hd">5 juegos para practicar leyendo</div></div>
+    <div class="hcard" onclick="go('quiz')"><span class="ico">🎯</span><div class="ht">Pruebas</div><div class="hd">Gana estrellas respondiendo</div></div>
+    <div class="hcard" onclick="go('progress')"><span class="ico">📊</span><div class="ht">Mi Progreso</div><div class="hd">Ve cuánto has aprendido</div></div>
+  </div>
+</div>
+<div class="metodo-strip">
+  <div style="font-size:2rem">🦊</div>
+  <div>
+    <div class="mt">Método Silábico Progresivo (Kimon MSP)</div>
+    <p>Aprendemos de lo simple a lo complejo, consolidando cada nivel antes de avanzar. Primero vocales, luego sílabas directas, trabadas, inversas, dígrafos y finalmente palabras y textos completos.</p>
+    <div class="metodo-steps">
+      <span class="ms">① Vocales</span>
+      <span class="ms">② Sílabas MA-MO</span>
+      <span class="ms">③ Sílabas Directas</span>
+      <span class="ms">④ Sílabas Trabadas</span>
+      <span class="ms">⑤ Sílabas Inversas</span>
+      <span class="ms">⑥ Dígrafos</span>
+      <span class="ms">⑦ Diptongos</span>
+      <span class="ms">⑧ Textos Largos</span>
+    </div>
+  </div>
+</div>
+</section>
+
+<!-- ══════ CARDS ══════ -->
+<section id="cards">
+<h2 class="stitle">🃏 Tarjetas de Sílabas</h2>
+<p class="ssub">Toca una tarjeta para ver la palabra · Filtra por nivel</p>
+<div class="lpills" id="card-lvls"></div>
+<div class="lpills" id="card-grps"></div>
+<div class="cgrid" id="cgrid"></div>
+</section>
+
+<!-- ══════ STORIES ══════ -->
+<section id="stories">
+<h2 class="stitle">📖 Cuentos para Leer</h2>
+<p class="ssub">Cuentos largos con sílabas marcadas · Lee todo y responde las preguntas al final</p>
+<div class="lpills" id="story-lvls"></div>
+<div class="story-grid" id="story-grid"></div>
+<div class="story-reader" id="story-reader">
+  <div id="story-content"></div>
+  <button class="story-back" onclick="closeStory()">← Volver a los cuentos</button>
+</div>
+</section>
+
+<!-- ══════ GAMES ══════ -->
+<section id="games">
+<h2 class="stitle">🎮 Juegos de Lectura</h2>
+<p class="ssub">5 juegos distintos para practicar sílabas y palabras</p>
+<div class="games-grid" id="games-menu">
+  <div class="gcard" onclick="launchGame('puzzle')"><span class="ge">🧩</span><div class="gt">Arma la Palabra</div><div class="gd">Ordena las sílabas para formar la palabra</div></div>
+  <div class="gcard" onclick="launchGame('complete')"><span class="ge">✏️</span><div class="gt">Completa la Sílaba</div><div class="gd">Elige la sílaba que falta en la palabra</div></div>
+  <div class="gcard" onclick="launchGame('order')"><span class="ge">🔀</span><div class="gt">Ordena las Sílabas</div><div class="gd">Pon las sílabas en el orden correcto</div></div>
+  <div class="gcard" onclick="launchGame('memory')"><span class="ge">🃏</span><div class="gt">Memoria</div><div class="gd">Encuentra los pares sílaba ↔ emoji</div></div>
+  <div class="gcard" onclick="launchGame('soup')"><span class="ge">🔍</span><div class="gt">Sopa de Sílabas</div><div class="gd">Encuentra las sílabas escondidas</div></div>
+</div>
+<div class="game-area" id="game-area">
+  <div class="game-header">
+    <button class="game-back" onclick="closeGame()">← Juegos</button>
+    <h3 id="game-title"></h3>
+    <div class="stars-pill" style="margin-left:auto">⭐ <span id="game-sc">0</span></div>
+  </div>
+  <div id="game-body"></div>
+</div>
+</section>
+
+<!-- ══════ QUIZ ══════ -->
+<section id="quiz">
+<h2 class="stitle">🎯 Pruebas</h2>
+<p class="ssub">¡Gana una ⭐ por cada respuesta correcta!</p>
+<div class="qz-types">
+  <button class="qzt on" onclick="setQT('syl',this)">🔤 Sílabas</button>
+  <button class="qzt" onclick="setQT('word',this)">📝 Palabras</button>
+  <button class="qzt" onclick="setQT('story',this)">📖 De los cuentos</button>
+  <button class="qzt" onclick="setQT('alpha',this)">🔡 Letras</button>
+</div>
+<div class="qz-prog"><div class="qz-fill" id="qfill" style="width:0%"></div></div>
+<div id="quiz-area"></div>
+</section>
+
+<!-- ══════ PROGRESS ══════ -->
+<section id="progress">
+<h2 class="stitle">📊 Mi Progreso</h2>
+<p class="ssub">¡Mira cuánto has aprendido con KIMON!</p>
+<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:14px;margin-bottom:28px;" id="stat-cards"></div>
+<div class="prog-section" id="prog-bars"></div>
+</section>
+<script>
+// ═══════════════════════════════════════════════════════════════
+// DATA: LEVELS + SYLLABLES
+// ═══════════════════════════════════════════════════════════════
+const LEVELS = {
+ 'N1':{ label:'① Vocales', color:'#3B82F6', groups:{
+   'Vocales':{ g:3, items:[
+     {s:'a',w:'Avión',e:'✈️'},{s:'e',w:'Elefante',e:'🐘'},
+     {s:'i',w:'Iguana',e:'🦎'},{s:'o',w:'Oso',e:'🐻'},{s:'u',w:'Uva',e:'🍇'}
+   ]}
+ }},
+ 'N2':{ label:'② MA-MO', color:'#10B981', groups:{
+   'MA':{ g:5, items:[{s:'ma',w:'MAno',e:'✋'},{s:'me',w:'MEsa',e:'🪑'},{s:'mi',w:'MIel',e:'🍯'},{s:'mo',w:'MOno',e:'🐒'},{s:'mu',w:'MUro',e:'🧱'}]},
+   'PA':{ g:0, items:[{s:'pa',w:'PApá',e:'👨'},{s:'pe',w:'PEra',e:'🍐'},{s:'pi',w:'PIno',e:'🌲'},{s:'po',w:'POllo',e:'🐔'},{s:'pu',w:'PUlpo',e:'🐙'}]},
+   'SA':{ g:13, items:[{s:'sa',w:'SApo',e:'🐸'},{s:'se',w:'SEllo',e:'📮'},{s:'si',w:'SIlla',e:'🪑'},{s:'so',w:'SOl',e:'☀️'},{s:'su',w:'SUrco',e:'🌾'}]},
+   'TA':{ g:4, items:[{s:'ta',w:'TApón',e:'🍾'},{s:'te',w:'TEla',e:'🧵'},{s:'ti',w:'TIgre',e:'🐯'},{s:'to',w:'TOmate',e:'🍅'},{s:'tu',w:'TUbo',e:'🔧'}]},
+   'LA':{ g:11, items:[{s:'la',w:'LAta',e:'🥫'},{s:'le',w:'LEón',e:'🦁'},{s:'li',w:'LIbro',e:'📚'},{s:'lo',w:'LObo',e:'🐺'},{s:'lu',w:'LUna',e:'🌙'}]},
+   'NA':{ g:1, items:[{s:'na',w:'NAriz',e:'👃'},{s:'ne',w:'NEvada',e:'❄️'},{s:'ni',w:'NIño',e:'👦'},{s:'no',w:'NOche',e:'🌙'},{s:'nu',w:'NUbe',e:'☁️'}]},
+   'DA':{ g:9, items:[{s:'da',w:'DAdo',e:'🎲'},{s:'de',w:'DEdo',e:'👆'},{s:'di',w:'DIente',e:'🦷'},{s:'do',w:'DOrado',e:'🏅'},{s:'du',w:'DUlce',e:'🍬'}]},
+   'RA':{ g:16, items:[{s:'ra',w:'RAna',e:'🐸'},{s:'re',w:'REd',e:'🏀'},{s:'ri',w:'RIo',e:'🏞️'},{s:'ro',w:'ROsa',e:'🌹'},{s:'ru',w:'RUeda',e:'🎡'}]},
+   'BA':{ g:10, items:[{s:'ba',w:'BAlon',e:'⚽'},{s:'be',w:'BEso',e:'💋'},{s:'bi',w:'BIcho',e:'🐛'},{s:'bo',w:'BOca',e:'👄'},{s:'bu',w:'BUho',e:'🦉'}]},
+   'FA':{ g:8, items:[{s:'fa',w:'FAro',e:'🔦'},{s:'fe',w:'FEliz',e:'😊'},{s:'fi',w:'FIesta',e:'🎉'},{s:'fo',w:'FOco',e:'💡'},{s:'fu',w:'FUego',e:'🔥'}]},
+   'VA':{ g:17, items:[{s:'va',w:'VAca',e:'🐄'},{s:'ve',w:'VEla',e:'🕯️'},{s:'vi',w:'VIda',e:'🌱'},{s:'vo',w:'VOz',e:'🗣️'},{s:'vu',w:'VUelo',e:'🛫'}]},
+   'CA':{ g:19, items:[{s:'ca',w:'CAsa',e:'🏠'},{s:'co',w:'COco',e:'🥥'},{s:'cu',w:'CUna',e:'🛏️'}]},
+   'QUE':{ g:2, items:[{s:'que',w:'QUEso',e:'🧀'},{s:'qui',w:'QUIeto',e:'🤫'}]},
+   'GA':{ g:7, items:[{s:'ga',w:'GAto',e:'🐱'},{s:'go',w:'GOta',e:'💧'},{s:'gu',w:'GUsano',e:'🐛'}]},
+   'GUE':{ g:12, items:[{s:'gue',w:'GUErra',e:'⚔️'},{s:'gui',w:'GUItar',e:'🎸'}]},
+   'JA':{ g:6, items:[{s:'ja',w:'JAula',e:'🪤'},{s:'je',w:'JEfe',e:'👔'},{s:'ji',w:'JIrafa',e:'🦒'},{s:'jo',w:'JOven',e:'👦'},{s:'ju',w:'JUgo',e:'🥤'}]},
+   'HA':{ g:14, items:[{s:'ha',w:'HAblar',e:'💬'},{s:'he',w:'HElar',e:'❄️'},{s:'hi',w:'HIlo',e:'🧵'},{s:'ho',w:'HOja',e:'🍃'},{s:'hu',w:'HUeso',e:'🦴'}]},
+   'ZA':{ g:15, items:[{s:'za',w:'ZApato',e:'👟'},{s:'zo',w:'ZOrro',e:'🦊'},{s:'zu',w:'ZUmo',e:'🍹'}]},
+   'CE':{ g:18, items:[{s:'ce',w:'CEbra',e:'🦓'},{s:'ci',w:'CIelo',e:'☁️'}]},
+   'ÑA':{ g:4, items:[{s:'ña',w:'ÑAndú',e:'🦤'},{s:'ñe',w:'ÑEque',e:'🌿'},{s:'ño',w:'ÑOño',e:'😌'},{s:'ñu',w:'ÑU',e:'🦬'}]},
+   'YA':{ g:9, items:[{s:'ya',w:'YAte',e:'⛵'},{s:'ye',w:'YErba',e:'🌿'},{s:'yo',w:'YOgur',e:'🥛'}]},
+ }},
+ 'N3':{ label:'③ Trabadas', color:'#F59E0B', groups:{
+   'CL':{ g:0, items:[{s:'cla',w:'CLAve',e:'🔑'},{s:'cle',w:'CLEmente',e:'😊'},{s:'cli',w:'CLIma',e:'🌤️'},{s:'clo',w:'CLOset',e:'🚪'},{s:'clu',w:'CLUb',e:'⚽'}]},
+   'CR':{ g:2, items:[{s:'cra',w:'CRAyón',e:'🖍️'},{s:'cre',w:'CREma',e:'🍦'},{s:'cri',w:'CRIstal',e:'💎'},{s:'cro',w:'CROcodilo',e:'🐊'},{s:'cru',w:'CRUz',e:'✝️'}]},
+   'GL':{ g:1, items:[{s:'gla',w:'GLAdio',e:'⚔️'},{s:'gle',w:'GLEba',e:'🌱'},{s:'gli',w:'GLIcerina',e:'💧'},{s:'glo',w:'GLObo',e:'🎈'},{s:'glu',w:'GLUcosa',e:'🌾'}]},
+   'GR':{ g:3, items:[{s:'gra',w:'GRAno',e:'🌾'},{s:'gre',w:'GREca',e:'🏛️'},{s:'gri',w:'GRIfo',e:'🚰'},{s:'gro',w:'GROsella',e:'🍇'},{s:'gru',w:'GRUpo',e:'👨‍👩‍👧'}]},
+   'PR':{ g:4, items:[{s:'pra',w:'PRado',e:'🌿'},{s:'pre',w:'PREcio',e:'🏷️'},{s:'pri',w:'PRImero',e:'🥇'},{s:'pro',w:'PROfesor',e:'👩‍🏫'},{s:'pru',w:'PRUeba',e:'📝'}]},
+   'BR':{ g:5, items:[{s:'bra',w:'BRAzo',e:'💪'},{s:'bre',w:'BREve',e:'⚡'},{s:'bri',w:'BRIllo',e:'✨'},{s:'bro',w:'BROche',e:'📎'},{s:'bru',w:'BRUja',e:'🧙‍♀️'}]},
+   'TR':{ g:6, items:[{s:'tra',w:'TRAje',e:'👔'},{s:'tre',w:'TREn',e:'🚂'},{s:'tri',w:'TRIángulo',e:'🔺'},{s:'tro',w:'TROmpo',e:'🌀'},{s:'tru',w:'TRUco',e:'🎩'}]},
+   'DR':{ g:7, items:[{s:'dra',w:'DRAgón',e:'🐉'},{s:'dre',w:'DREna',e:'🌊'},{s:'dri',w:'DRIble',e:'⚽'},{s:'dro',w:'DROmedario',e:'🐪'},{s:'dru',w:'DRUida',e:'🌿'}]},
+   'FR':{ g:8, items:[{s:'fra',w:'FRAmbuesa',e:'🫐'},{s:'fre',w:'FREsa',e:'🍓'},{s:'fri',w:'FRIo',e:'🥶'},{s:'fro',w:'FROtal',e:'🧠'},{s:'fru',w:'FRUta',e:'🍎'}]},
+   'FL':{ g:9, items:[{s:'fla',w:'FLAmingo',e:'🦩'},{s:'fle',w:'FLEcha',e:'🏹'},{s:'fli',w:'FLIp',e:'🔄'},{s:'flo',w:'FLOr',e:'🌸'},{s:'flu',w:'FLUido',e:'💧'}]},
+   'PL':{ g:10, items:[{s:'pla',w:'PLAya',e:'🏖️'},{s:'ple',w:'PLEnilunio',e:'🌕'},{s:'pli',w:'PLIegue',e:'📄'},{s:'plo',w:'PLOmo',e:'🔩'},{s:'plu',w:'PLUma',e:'🪶'}]},
+   'BL':{ g:11, items:[{s:'bla',w:'BLAnco',e:'⬜'},{s:'ble',w:'BLEnda',e:'💡'},{s:'bli',w:'BLIndo',e:'🛡️'},{s:'blo',w:'BLOque',e:'🧱'},{s:'blu',w:'BLUsa',e:'👚'}]},
+ }},
+ 'N4':{ label:'④ Inversas', color:'#F97316', groups:{
+   'AL':{ g:10, items:[{s:'al',w:'ALa',e:'🕊️'},{s:'el',w:'ELefante',e:'🐘'},{s:'il',w:'ILegal',e:'⛔'},{s:'ol',w:'OLa',e:'🌊'},{s:'ul',w:'ÚLtimo',e:'🏁'}]},
+   'AR':{ g:16, items:[{s:'ar',w:'ARbol',e:'🌳'},{s:'er',w:'ERizo',e:'🦔'},{s:'ir',w:'IRse',e:'🚶'},{s:'or',w:'ORo',e:'🏅'},{s:'ur',w:'URso',e:'🐻'}]},
+   'AN':{ g:1, items:[{s:'an',w:'ANimal',e:'🐾'},{s:'en',w:'ENano',e:'🧙'},{s:'in',w:'INsecto',e:'🐛'},{s:'on',w:'ONda',e:'〰️'},{s:'un',w:'UNir',e:'🔗'}]},
+   'AS':{ g:13, items:[{s:'as',w:'ASno',e:'🫏'},{s:'es',w:'EStudia',e:'📖'},{s:'is',w:'ISla',e:'🏝️'},{s:'os',w:'OSo',e:'🐻'},{s:'us',w:'UStedes',e:'👥'}]},
+   'AM':{ g:5, items:[{s:'am',w:'AMor',e:'❤️'},{s:'em',w:'EMpuje',e:'💥'},{s:'im',w:'IMán',e:'🧲'},{s:'om',w:'OMbligo',e:'🫃'},{s:'um',w:'UMbral',e:'🚪'}]},
+ }},
+ 'N5':{ label:'⑤ Dígrafos', color:'#EF4444', groups:{
+   'LL':{ g:15, items:[{s:'lla',w:'LLAve',e:'🔑'},{s:'lle',w:'LLEno',e:'🫙'},{s:'lli',w:'LLimar',e:'📞'},{s:'llo',w:'LLOrar',e:'😢'},{s:'llu',w:'LLUvia',e:'🌧️'}]},
+   'RR':{ g:6, items:[{s:'rra',w:'haRRAn',e:'🗡️'},{s:'rre',w:'toRREón',e:'🏰'},{s:'rri',w:'aRRIba',e:'⬆️'},{s:'rro',w:'peRRO',e:'🐕'},{s:'rru',w:'aRRUllo',e:'💤'}]},
+   'CH':{ g:9, items:[{s:'cha',w:'CHApa',e:'🪙'},{s:'che',w:'CHEque',e:'🧾'},{s:'chi',w:'CHIco',e:'👦'},{s:'cho',w:'CHOcolate',e:'🍫'},{s:'chu',w:'CHUleta',e:'🥩'}]},
+ }},
+ 'N6':{ label:'⑥ Diptongos', color:'#A78BFA', groups:{
+   'Dip-A':{ g:14, items:[{s:'ai',w:'bAIle',e:'💃'},{s:'ei',w:'rEIna',e:'👸'},{s:'oi',w:'bOIna',e:'👒'},{s:'au',w:'AUto',e:'🚗'},{s:'eu',w:'EUropa',e:'🌍'}]},
+   'Dip-B':{ g:18, items:[{s:'ia',w:'fAmIlIA',e:'👨‍👩‍👧'},{s:'ie',w:'tIErra',e:'🌍'},{s:'io',w:'radIO',e:'📻'},{s:'ua',w:'agUAcate',e:'🥑'},{s:'ue',w:'hUEvo',e:'🥚'},{s:'ui',w:'cUIdar',e:'🩺'}]},
+ }},
+};
+
+// ═══════════════════════════════════════════════════════════════
+// DATA: LONG STORIES
+// ═══════════════════════════════════════════════════════════════
+const STORIES = [
+ { id:0, title:'🦊 Kimon y el bosque mágico', emoji:'🦊', level:'Nivel 1-2', diff:'Fácil',
+   body:`<p>En un lugar muy lejano, entre montañas azules y ríos de agua cristalina, vivía un pequeño zorro llamado <span class="hl">Ki</span><span class="hl">mon</span>.</p>
+<p><span class="hl">Ki</span><span class="hl">mon</span> te<span class="hl">ní</span>a el pe<span class="hl">lo</span> na<span class="hl">ran</span>ja co<span class="hl">mo</span> el sol de la tar<span class="hl">de</span> y los o<span class="hl">jos</span> ver<span class="hl">des</span> co<span class="hl">mo</span> la hier<span class="hl">ba</span> del pra<span class="hl">do</span>.</p>
+<p>Un <span class="hl">dí</span>a, al des<span class="hl">per</span>tar, <span class="hl">Ki</span><span class="hl">mon</span> sin<span class="hl">tió</span> un o<span class="hl">lor</span> muy es<span class="hl">pe</span>cial. E<span class="hl">ra</span> el o<span class="hl">lor</span> a ma<span class="hl">gia</span>.</p>
+<p>Sa<span class="hl">lió</span> de su cu<span class="hl">e</span>va y ca<span class="hl">mi</span>nó ha<span class="hl">cia</span> el bos<span class="hl">que</span>. Las ho<span class="hl">jas</span> de los ár<span class="hl">bo</span>les bri<span class="hl">lla</span>ban co<span class="hl">mo</span> es<span class="hl">tre</span>llas.</p>
+<p>De re<span class="hl">pen</span>te, vio u<span class="hl">na</span> luz do<span class="hl">ra</span>da en<span class="hl">tre</span> los ár<span class="hl">bo</span>les. Se a<span class="hl">cer</span>có po<span class="hl">co</span> a po<span class="hl">co</span>.</p>
+<p>E<span class="hl">ra</span> u<span class="hl">na</span> pe<span class="hl">que</span>ña ha<span class="hl">da</span> sen<span class="hl">ta</span>da so<span class="hl">bre</span> u<span class="hl">na</span> hon<span class="hl">go</span> gi<span class="hl">gan</span>te.</p>
+<p>"¡Ho<span class="hl">la</span>!" di<span class="hl">jo</span> el ha<span class="hl">da</span>. "Me lla<span class="hl">mo</span> Lu<span class="hl">mi</span>. Es<span class="hl">toy</span> per<span class="hl">di</span>da. ¿Me a<span class="hl">yu</span>das?"</p>
+<p><span class="hl">Ki</span><span class="hl">mon</span> son<span class="hl">ri</span>ó. "¡Cla<span class="hl">ro</span> que sí! Yo co<span class="hl">noz</span>co es<span class="hl">te</span> bos<span class="hl">que</span> muy bien."</p>
+<p>Jun<span class="hl">tos</span> ca<span class="hl">mi</span>na<span class="hl">ron</span> por sen<span class="hl">de</span>ros de flo<span class="hl">res</span> ro<span class="hl">jas</span> y a<span class="hl">ma</span>ri<span class="hl">llas</span>. Cru<span class="hl">za</span>ron un puen<span class="hl">te</span> de pie<span class="hl">dra</span> so<span class="hl">bre</span> un rí<span class="hl">o</span> can<span class="hl">ta</span>rín.</p>
+<p>Al lle<span class="hl">gar</span> a un cla<span class="hl">ro</span>, Lu<span class="hl">mi</span> re<span class="hl">co</span>no<span class="hl">ció</span> su ho<span class="hl">gar</span>: un cas<span class="hl">ti</span>llo de luz en<span class="hl">tre</span> las nu<span class="hl">bes</span>.</p>
+<p>"¡Gra<span class="hl">cias</span>, <span class="hl">Ki</span><span class="hl">mon</span>!" gri<span class="hl">tó</span> Lu<span class="hl">mi</span> vol<span class="hl">an</span>do. "¡Te re<span class="hl">ga</span>lo el don de la lec<span class="hl">tu</span>ra!"</p>
+<p>Des<span class="hl">de</span> e<span class="hl">se</span> dí<span class="hl">a</span>, <span class="hl">Ki</span><span class="hl">mon</span> pu<span class="hl">do</span> leer to<span class="hl">dos</span> los li<span class="hl">bros</span> del bos<span class="hl">que</span>. Y a<span class="hl">sí</span> com<span class="hl">par</span>tió su ma<span class="hl">gia</span> con to<span class="hl">dos</span> los a<span class="hl">ni</span>ma<span class="hl">les</span>.</p>`,
+   qs:[
+     {q:'¿Cómo se llama el zorro?',opts:['Lumi','Kimon','Kiro','Moni'],ans:1,e:'🦊'},
+     {q:'¿De qué color era el pelo de Kimon?',opts:['Azul','Blanco','Naranja','Verde'],ans:2,e:'🎨'},
+     {q:'¿Quién estaba perdida en el bosque?',opts:['Una rana','Un hada llamada Lumi','Una princesa','Un dragón'],ans:1,e:'🧚'},
+     {q:'¿Por dónde caminaron juntos?',opts:['Por un río','Por la ciudad','Por senderos de flores','Por el desierto'],ans:2,e:'🌸'},
+     {q:'¿Qué regalo le dio Lumi a Kimon?',opts:['Dinero','El don de la lectura','Una varita','Un libro'],ans:1,e:'✨'},
+   ]
+ },
+ { id:1, title:'🐉 El dragón que no sabía leer', emoji:'🐉', level:'Nivel 2-3', diff:'Fácil',
+   body:`<p>En la cima de la mon<span class="hl">ta</span>ña Ne<span class="hl">gra</span> vi<span class="hl">ví</span>a un <span class="hl">dra</span>gón lla<span class="hl">ma</span>do Bra<span class="hl">vo</span>. Te<span class="hl">ní</span>a es<span class="hl">ca</span>mas ver<span class="hl">des</span> y a<span class="hl">las</span> de co<span class="hl">lo</span>r mo<span class="hl">ra</span>do.</p>
+<p>Bra<span class="hl">vo</span> e<span class="hl">ra</span> el más gran<span class="hl">de</span> de to<span class="hl">dos</span> los <span class="hl">dra</span>go<span class="hl">nes</span>, pe<span class="hl">ro</span> guar<span class="hl">da</span>ba un se<span class="hl">cre</span>to: <span class="hl">no</span> sa<span class="hl">bí</span>a leer.</p>
+<p>Ca<span class="hl">da</span> vez que los al<span class="hl">de</span>a<span class="hl">nos</span> po<span class="hl">ní</span>an car<span class="hl">te</span>les en el pue<span class="hl">blo</span>, Bra<span class="hl">vo</span> mi<span class="hl">ra</span>ba las le<span class="hl">tras</span> y no en<span class="hl">ten</span>dí<span class="hl">a</span> na<span class="hl">da</span>.</p>
+<p>Un dí<span class="hl">a</span> vio un car<span class="hl">tel</span> gran<span class="hl">de</span> que de<span class="hl">cí</span>a al<span class="hl">go</span> muy im<span class="hl">por</span>tan<span class="hl">te</span>. To<span class="hl">dos</span> los a<span class="hl">ni</span>ma<span class="hl">les</span> co<span class="hl">rrí</span>an ha<span class="hl">cia</span> un lu<span class="hl">gar</span>.</p>
+<p>Bra<span class="hl">vo</span> si<span class="hl">guió</span> a los a<span class="hl">ni</span>ma<span class="hl">les</span> has<span class="hl">ta</span> lle<span class="hl">gar</span> a u<span class="hl">na</span> gran es<span class="hl">cue</span>la en me<span class="hl">dio</span> del bos<span class="hl">que</span>.</p>
+<p>"¿Qué di<span class="hl">ce</span> el car<span class="hl">tel</span>?" le pre<span class="hl">gun</span>tó Bra<span class="hl">vo</span> a u<span class="hl">na</span> co<span class="hl">ne</span>ja lla<span class="hl">ma</span>da Ro<span class="hl">sa</span>.</p>
+<p>"Di<span class="hl">ce</span>: <em>Hoy a<span class="hl">bre</span> la Es<span class="hl">cue</span>la del Bos<span class="hl">que</span>. To<span class="hl">dos</span> son bien<span class="hl">ve</span>ni<span class="hl">dos</span></em>" res<span class="hl">pon</span>dió Ro<span class="hl">sa</span>.</p>
+<p>Bra<span class="hl">vo</span> se pu<span class="hl">so</span> ro<span class="hl">jo</span>. "Yo... yo <span class="hl">no</span> sé leer" con<span class="hl">fe</span>só en voz ba<span class="hl">ja</span>.</p>
+<p>Ro<span class="hl">sa</span> son<span class="hl">ri</span>ó. "¡Por e<span class="hl">so</span> es<span class="hl">tás</span> a<span class="hl">quí</span>! La ma<span class="hl">es</span>tra nos va a en<span class="hl">se</span>ñar a to<span class="hl">dos</span>."</p>
+<p>Den<span class="hl">tro</span> de la es<span class="hl">cue</span>la ha<span class="hl">bí</span>a u<span class="hl">na</span> bú<span class="hl">ho</span> sa<span class="hl">bia</span> lla<span class="hl">ma</span>da Pro<span class="hl">fe</span>so<span class="hl">ra</span> Mi<span class="hl">ner</span>va. Em<span class="hl">pe</span>zó con las vo<span class="hl">ca</span>les: A, E, I, O, U.</p>
+<p>Bra<span class="hl">vo</span> prac<span class="hl">ti</span>có to<span class="hl">das</span> las ma<span class="hl">ña</span>nas du<span class="hl">ran</span>te mu<span class="hl">chas se<span class="hl">ma</span>nas. Re<span class="hl">pi</span>tió: <span class="hl">ma</span>-<span class="hl">me</span>-<span class="hl">mi</span>-<span class="hl">mo</span>-<span class="hl">mu</span>, <span class="hl">pa</span>-<span class="hl">pe</span>-<span class="hl">pi</span>-<span class="hl">po</span>-<span class="hl">pu</span>.</p>
+<p>Un mes des<span class="hl">pués</span>, Bra<span class="hl">vo</span> le<span class="hl">yó</span> su pri<span class="hl">me</span>ra pa<span class="hl">la</span>bra: MA<span class="hl">PA</span>. ¡To<span class="hl">dos</span> a<span class="hl">plau</span>die<span class="hl">ron</span>!</p>
+<p>Hoy, Bra<span class="hl">vo</span> el <span class="hl">dra</span>gón lee ca<span class="hl">da</span> no<span class="hl">che</span> un li<span class="hl">bro</span> an<span class="hl">tes</span> de dor<span class="hl">mir</span>. Y nun<span class="hl">ca</span> más ol<span class="hl">vi</span>dó que a<span class="hl">pren</span>der e<span class="hl">ra</span> lo más va<span class="hl">lien</span>te que po<span class="hl">dí</span>a ha<span class="hl">cer</span>.</p>`,
+   qs:[
+     {q:'¿Por qué Bravo guardaba un secreto?',opts:['Era muy tímido','No sabía leer','Tenía miedo','Era perezoso'],ans:1,e:'🐉'},
+     {q:'¿Cómo se llama la coneja?',opts:['Rita','Luna','Rosa','Nora'],ans:2,e:'🐇'},
+     {q:'¿Quién era la maestra?',opts:['Una rana','Una bruja','Una búho llamada Minerva','Una hada'],ans:2,e:'🦉'},
+     {q:'¿Cuál fue la primera palabra que leyó Bravo?',opts:['MAPA','MASA','MAMA','MESA'],ans:0,e:'📖'},
+     {q:'¿Qué aprendió Bravo al final?',opts:['Que el fuego es peligroso','Que aprender era lo más valiente','Que los libros son aburridos','Que leer es difícil'],ans:1,e:'💪'},
+     {q:'¿Con qué comenzó la clase?',opts:['Con números','Con dibujos','Con las vocales','Con canciones'],ans:2,e:'🔤'},
+   ]
+ },
+ { id:2, title:'🌊 La sirena y las sílabas del mar', emoji:'🌊', level:'Nivel 3-4', diff:'Medio',
+   body:`<p>En las pro<span class="hl2">fun</span>di<span class="hl2">da</span>des del Mar A<span class="hl2">zul</span>, don<span class="hl2">de</span> la luz del sol lle<span class="hl2">ga</span>ba co<span class="hl2">mo</span> ra<span class="hl2">yos</span> de o<span class="hl2">ro</span>, vi<span class="hl2">ví</span>a una si<span class="hl2">re</span>na lla<span class="hl2">ma</span>da Co<span class="hl2">ra</span>.</p>
+<p>Co<span class="hl2">ra</span> te<span class="hl2">ní</span>a ca<span class="hl2">be</span>llo azul co<span class="hl2">mo</span> el mar y co<span class="hl2">la</span> de co<span class="hl2">lor</span> pla<span class="hl2">ta</span>. Su voz e<span class="hl2">ra</span> tan her<span class="hl2">mo</span>sa que los pe<span class="hl2">ces</span> se de<span class="hl2">te</span>ní<span class="hl2">an</span> a es<span class="hl2">cu</span>char<span class="hl2">la</span>.</p>
+<p>Pe<span class="hl2">ro</span> Co<span class="hl2">ra</span> te<span class="hl2">ní</span>a un sue<span class="hl2">ño</span>: que<span class="hl2">ría</span> es<span class="hl2">cri</span>bir car<span class="hl2">tas</span> con <span class="hl">bur<span class="hl2">bu</span></span>jas pa<span class="hl2">ra</span> en<span class="hl2">vi</span>ar<span class="hl2">las</span> a la su<span class="hl2">per</span>fi<span class="hl2">cie</span>.</p>
+<p>Un dí<span class="hl2">a</span>, un vie<span class="hl2">jo</span> pul<span class="hl2">po</span> lla<span class="hl2">ma</span>do Oc<span class="hl2">ta</span>vio le di<span class="hl2">jo</span>: "Si quie<span class="hl2">res</span> es<span class="hl2">cri</span>bir, pri<span class="hl2">me</span>ro de<span class="hl2">bes</span> a<span class="hl2">pren</span>der a leer."</p>
+<p>Oc<span class="hl2">ta</span>vio te<span class="hl2">ní</span>a och<span class="hl2">o</span> bra<span class="hl2">zos</span> y con ca<span class="hl2">da</span> u<span class="hl2">no</span> so<span class="hl2">ste</span>ní<span class="hl2">a</span> u<span class="hl2">na</span> ta<span class="hl2">bla</span> don<span class="hl2">de</span> es<span class="hl2">cri</span>bí<span class="hl2">a</span> sí<span class="hl2">la</span>bas.</p>
+<p>Em<span class="hl2">pe</span>za<span class="hl2">ron</span> con las más sim<span class="hl2">ples</span>: <span class="hl">MA</span>, <span class="hl">ME</span>, <span class="hl">MI</span>, <span class="hl">MO</span>, <span class="hl">MU</span>. Co<span class="hl2">ra</span> las re<span class="hl2">pe</span>tí<span class="hl2">a</span> ha<span class="hl2">cien</span>do <span class="hl">bur<span class="hl2">bu</span></span>jas.</p>
+<p>Lue<span class="hl2">go</span> a<span class="hl2">pren</span>die<span class="hl2">ron</span> las sí<span class="hl2">la</span>bas tra<span class="hl2">ba</span>das: <span class="hl">BRA</span>, <span class="hl">FRE</span>, <span class="hl">TRI</span>, <span class="hl">PLU</span>. "Co<span class="hl2">mo</span> las <span class="hl">o</span><span class="hl2">las</span> que van jun<span class="hl2">tas</span>" di<span class="hl2">jo</span> Oc<span class="hl2">ta</span>vio.</p>
+<p>Des<span class="hl2">pués</span> vie<span class="hl2">ron</span> las in<span class="hl2">ver</span>sas: <span class="hl">AR</span>, <span class="hl">EL</span>, <span class="hl">OR</span>. "Es<span class="hl2">tas</span> son co<span class="hl2">mo</span> las <span class="hl">o</span><span class="hl2">las</span> que vue<span class="hl2">lven</span> a la o<span class="hl2">ri</span>lla."</p>
+<p>Ca<span class="hl2">da</span> dí<span class="hl2">a</span>, Co<span class="hl2">ra</span> a<span class="hl2">pren</span>dí<span class="hl2">a</span> más pa<span class="hl2">la</span>bras: MAR, <span class="hl3">PEZ</span>, <span class="hl3">OLA</span>, <span class="hl3">CORAL</span>, <span class="hl3">BRILLO</span>.</p>
+<p>Tras va<span class="hl2">rias</span> se<span class="hl2">ma</span>nas, Co<span class="hl2">ra</span> es<span class="hl2">cri</span>bió su pri<span class="hl2">me</span>ra car<span class="hl2">ta</span>: <em>"Ho<span class="hl2">la</span>, mun<span class="hl2">do</span>. Soy Co<span class="hl2">ra</span>, la si<span class="hl2">re</span>na del Mar A<span class="hl2">zul</span>. Me a<span class="hl2">le</span>gra sa<span class="hl2">ber</span> leer."</em></p>
+<p>Me<span class="hl2">tió</span> la car<span class="hl2">ta</span> en u<span class="hl2">na</span> bo<span class="hl2">te</span>lla y la lan<span class="hl2">zó</span> a la su<span class="hl2">per</span>fi<span class="hl2">cie</span>. Meses des<span class="hl2">pués</span> lle<span class="hl2">gó</span> la res<span class="hl2">pues</span>ta de un ni<span class="hl2">ño</span> lla<span class="hl2">ma</span>do <span class="hl">Ki</span><span class="hl">mon</span>.</p>
+<p>Des<span class="hl2">de</span> en<span class="hl2">ton</span>ces, Co<span class="hl2">ra</span> y <span class="hl">Ki</span><span class="hl">mon</span> fue<span class="hl2">ron</span> los me<span class="hl2">jo</span>res a<span class="hl2">mi</span>gos del mun<span class="hl2">do</span>, a<span class="hl2">un</span>que vi<span class="hl2">ví</span>an en mun<span class="hl2">dos</span> dis<span class="hl2">tin</span>tos.</p>`,
+   qs:[
+     {q:'¿Dónde vivía Cora?',opts:['En un lago','En el Mar Azul','En un río','En el cielo'],ans:1,e:'🌊'},
+     {q:'¿Cuál era el sueño de Cora?',opts:['Cantar en el fondo del mar','Escribir cartas con burbujas','Nadar muy rápido','Conocer el bosque'],ans:1,e:'✉️'},
+     {q:'¿Quién le enseñó a leer?',opts:['Un pez','Una ballena','El pulpo Octavio','Un cangrejo'],ans:2,e:'🐙'},
+     {q:'¿Cuántos brazos tenía Octavio?',opts:['Seis','Cuatro','Diez','Ocho'],ans:3,e:'🐙'},
+     {q:'¿Cuál fue la primera palabra de la carta?',opts:['Hola','Mar','Cora','Adiós'],ans:0,e:'👋'},
+     {q:'¿Quién respondió la carta?',opts:['Octavio','Un marinero','Un niño llamado Kimon','Una sirena'],ans:2,e:'🦊'},
+   ]
+ },
+ { id:3, title:'🚀 El cohete de sílabas', emoji:'🚀', level:'Nivel 2-3', diff:'Fácil',
+   body:`<p>En el pla<span class="hl">ne</span>ta Pe<span class="hl">que</span>ño ha<span class="hl">bí</span>a un ni<span class="hl">ño</span> lla<span class="hl">ma</span>do Or<span class="hl">bis</span> que so<span class="hl">ña</span>ba con via<span class="hl">jar</span> a las es<span class="hl">tre</span>llas.</p>
+<p>Or<span class="hl">bis</span> te<span class="hl">ní</span>a un ro<span class="hl">bot</span> a<span class="hl">mi</span>go lla<span class="hl">ma</span>do Ce<span class="hl">fa</span>. Ce<span class="hl">fa</span> sa<span class="hl">bí</span>a to<span class="hl">das</span> las sí<span class="hl">la</span>bas del u<span class="hl">ni</span>ver<span class="hl">so</span>.</p>
+<p>"Or<span class="hl">bis</span>, pa<span class="hl">ra</span> ir al es<span class="hl">pa</span>cio ne<span class="hl">ce</span>si<span class="hl">tas</span> saber leer el ma<span class="hl">nual</span> del co<span class="hl">he</span>te" di<span class="hl">jo</span> Ce<span class="hl">fa</span>.</p>
+<p>Or<span class="hl">bis</span> a<span class="hl">brió</span> el ma<span class="hl">nual</span>. La pri<span class="hl">me</span>ra pá<span class="hl">gi</span>na de<span class="hl">cí</span>a: <em>PA<span class="hl">SO</span> UNO: A<span class="hl">PREN</span>DE LAS SI<span class="hl">LA</span>BAS</em>.</p>
+<p>Ce<span class="hl">fa</span> le en<span class="hl">se</span>ñó pri<span class="hl">me</span>ro las vo<span class="hl">ca</span>les. Or<span class="hl">bis</span> las re<span class="hl">pi</span>tió: A, E, I, O, U. Ca<span class="hl">da</span> vez que a<span class="hl">cer</span>ta<span class="hl">ba</span>, el co<span class="hl">he</span>te bri<span class="hl">lla</span>ba un po<span class="hl">co</span> más.</p>
+<p>Lue<span class="hl">go</span> vie<span class="hl">ron</span> las sí<span class="hl">la</span>bas sim<span class="hl">ples</span>: <span class="hl">MA</span>, <span class="hl">ME</span>, <span class="hl">MI</span>, <span class="hl">MO</span>, <span class="hl">MU</span>. El co<span class="hl">he</span>te en<span class="hl">cen</span>dió los mo<span class="hl">to</span>res.</p>
+<p>Con las tra<span class="hl">ba</span>das <span class="hl">TRA</span>, <span class="hl">BRE</span>, <span class="hl">FLU</span>, ¡las a<span class="hl">las</span> del co<span class="hl">he</span>te se a<span class="hl">brie</span>ron!</p>
+<p>Cuan<span class="hl">do</span> Or<span class="hl">bis</span> le<span class="hl">yó</span>: <span class="hl">CON</span><span class="hl">TAC</span><span class="hl">TO</span>, <span class="hl">IG</span><span class="hl">NI</span><span class="hl">CIÓN</span>, <span class="hl">DES</span><span class="hl">PE</span><span class="hl">GUE</span>... ¡el co<span class="hl">he</span>te des<span class="hl">pe</span>gó!</p>
+<p>Vo<span class="hl">la</span>ron jun<span class="hl">tos</span> en<span class="hl">tre</span> es<span class="hl">tre</span>llas y ga<span class="hl">la</span>xias. Or<span class="hl">bis</span> leí<span class="hl">a</span> los nom<span class="hl">bres</span> de ca<span class="hl">da</span> es<span class="hl">tre</span>lla en el ma<span class="hl">pa</span>.</p>
+<p>"<span class="hl">ES</span><span class="hl">TE</span><span class="hl">LA</span>... AL<span class="hl">FA</span>... OR<span class="hl">IÓN</span>..." leí<span class="hl">a</span> Or<span class="hl">bis</span> con or<span class="hl">gu</span>llo.</p>
+<p>Al re<span class="hl">gre</span>sar a su pla<span class="hl">ne</span>ta, Or<span class="hl">bis</span> es<span class="hl">cri</span>bió un li<span class="hl">bro</span> so<span class="hl">bre</span> su via<span class="hl">je</span>. El pri<span class="hl">mer</span> li<span class="hl">bro</span> es<span class="hl">cri</span>to en el Pla<span class="hl">ne</span>ta Pe<span class="hl">que</span>ño.</p>`,
+   qs:[
+     {q:'¿Cómo se llama el niño?',opts:['Cefa','Orbis','Luna','Estela'],ans:1,e:'👦'},
+     {q:'¿Qué necesitaba leer Orbis para viajar?',opts:['Un mapa','El manual del cohete','Un libro de aventuras','Una carta'],ans:1,e:'🚀'},
+     {q:'¿Qué pasó cuando aprendió las vocales?',opts:['El cohete explotó','Se quedó dormido','El cohete brilló más','Llegó al espacio'],ans:2,e:'⭐'},
+     {q:'¿Qué escribió al regresar?',opts:['Una carta','El manual','Un libro sobre su viaje','Nada'],ans:2,e:'📖'},
+   ]
+ },
+ { id:4, title:'🏰 El castillo de las palabras', emoji:'🏰', level:'Nivel 3-4', diff:'Medio',
+   body:`<p>Ha<span class="hl">bí</span>a u<span class="hl">na</span> vez un cas<span class="hl">ti</span>llo en lo al<span class="hl">to</span> de u<span class="hl">na</span> mon<span class="hl">ta</span>ña cu<span class="hl">bier</span>ta de nie<span class="hl">ve</span> y es<span class="hl">tre</span>llas. Den<span class="hl">tro</span> vi<span class="hl">ví</span>a u<span class="hl">na</span> rei<span class="hl">na</span> lla<span class="hl">ma</span>da <span class="hl">Sil</span>via.</p>
+<p>La rei<span class="hl">na</span> <span class="hl">Sil</span>via te<span class="hl">ní</span>a un pro<span class="hl">ble</span>ma: su cas<span class="hl">ti</span>llo es<span class="hl">ta</span>ba pro<span class="hl">te</span>gi<span class="hl">do</span> por sie<span class="hl">te</span> puer<span class="hl">tas</span>, y ca<span class="hl">da</span> puer<span class="hl">ta</span> so<span class="hl">lo</span> se a<span class="hl">brí</span>a le<span class="hl">yen</span>do la pa<span class="hl">la</span>bra co<span class="hl">rrec</span>ta.</p>
+<p>Un pe<span class="hl">que</span>ño ni<span class="hl">ño</span> lla<span class="hl">ma</span>do <span class="hl">Max</span> que<span class="hl">rí</span>a en<span class="hl">trar</span> al cas<span class="hl">ti</span>llo pa<span class="hl">ra</span> pe<span class="hl">dir</span> a<span class="hl">yu</span>da. Su al<span class="hl">dea</span> es<span class="hl">ta</span>ba en pe<span class="hl">li</span>gro.</p>
+<p>Fren<span class="hl">te</span> a la pri<span class="hl">me</span>ra puer<span class="hl">ta</span> ha<span class="hl">bí</span>a un car<span class="hl">tel</span>: <em>"Di el nom<span class="hl">bre</span> de la vo<span class="hl">cal</span> que ves en el di<span class="hl">bu</span>jo."</em> El di<span class="hl">bu</span>jo mos<span class="hl">tra</span>ba un e<span class="hl">le</span>fan<span class="hl">te</span>. <span class="hl">Max</span> di<span class="hl">jo</span>: "E." ¡La puer<span class="hl">ta</span> se a<span class="hl">brió</span>!</p>
+<p>La se<span class="hl">gun</span>da puer<span class="hl">ta</span> pe<span class="hl">dí</span>a: <em>"Lee es<span class="hl">ta</span> sí<span class="hl">la</span>ba."</em> Es<span class="hl">ta</span>ba es<span class="hl">cri</span>to <span class="hl">MA</span>. <span class="hl">Max</span> lo le<span class="hl">yó</span> en voz al<span class="hl">ta</span>. ¡A<span class="hl">bier</span>ta!</p>
+<p>La ter<span class="hl">ce</span>ra pe<span class="hl">dí</span>a lee<span class="hl">r</span> u<span class="hl">na</span> pa<span class="hl">la</span>bra: <span class="hl">MESA</span>. La cuar<span class="hl">ta</span>: <span class="hl3">BROMA</span>. La quin<span class="hl">ta</span>: <span class="hl3">CRISTAL</span>.</p>
+<p>La sex<span class="hl">ta</span> puer<span class="hl">ta</span> te<span class="hl">ní</span>a u<span class="hl">na</span> o<span class="hl">ra</span>ción: <em>"<span class="hl3">El dragón vuela sobre el castillo</span>."</em> <span class="hl">Max</span> res<span class="hl">pi</span>ró hon<span class="hl">do</span> y lo le<span class="hl">yó</span> com<span class="hl">ple</span>to. ¡La puer<span class="hl">ta</span> bri<span class="hl">lló</span> y se a<span class="hl">brió</span>!</p>
+<p>La sép<span class="hl">ti</span>ma puer<span class="hl">ta</span>, la úl<span class="hl">ti</span>ma, te<span class="hl">ní</span>a un pár<span class="hl">ra</span>fo en<span class="hl">te</span>ro. <span class="hl">Max</span> lo le<span class="hl">yó</span> pa<span class="hl">la</span>bra por pa<span class="hl">la</span>bra, sin e<span class="hl">qui</span>vo<span class="hl">car</span>se.</p>
+<p>La rei<span class="hl">na</span> <span class="hl">Sil</span>via lo re<span class="hl">ci</span>bió con una son<span class="hl">ri</span>sa. "Na<span class="hl">die</span> ha<span class="hl">bí</span>a pa<span class="hl">sa</span>do las sie<span class="hl">te</span> puer<span class="hl">tas</span> an<span class="hl">tes</span>."</p>
+<p><span class="hl">Max</span> son<span class="hl">ri</span>ó. "A<span class="hl">pren</span>dí que las pa<span class="hl">la</span>bras son la ma<span class="hl">gia</span> más po<span class="hl">de</span>ro<span class="hl">sa</span> del mun<span class="hl">do</span>."</p>`,
+   qs:[
+     {q:'¿Cuántas puertas tenía el castillo?',opts:['Cinco','Seis','Siete','Diez'],ans:2,e:'🚪'},
+     {q:'¿Cómo se abrían las puertas?',opts:['Con una llave','Con una contraseña','Leyendo la palabra correcta','Empujándolas fuerte'],ans:2,e:'🔑'},
+     {q:'¿Cómo se llama el niño?',opts:['Max','Orbis','Bravo','Kimon'],ans:0,e:'👦'},
+     {q:'¿Qué había en la primera puerta?',opts:['Una sílaba','Un párrafo','Una vocal de elefante','Una canción'],ans:2,e:'🐘'},
+     {q:'¿Qué aprendió Max?',opts:['Que las llaves son importantes','Que las palabras son la magia más poderosa','Que los castillos son fáciles','Que leer es difícil'],ans:1,e:'✨'},
+   ]
+ },
+];
+
+// ALPHABET
+const ALPHA=[
+  {l:'A',n:'a',e:'🍎',w:'Avión'},{l:'B',n:'be',e:'🥁',w:'Barco'},{l:'C',n:'ce',e:'🏠',w:'Casa'},
+  {l:'D',n:'de',e:'🦷',w:'Dedo'},{l:'E',n:'e',e:'🐘',w:'Elefante'},{l:'F',n:'efe',e:'🍓',w:'Fresa'},
+  {l:'G',n:'ge',e:'🐈',w:'Gato'},{l:'H',n:'hache',e:'🧵',w:'Hilo'},{l:'I',n:'i',e:'🦎',w:'Iguana'},
+  {l:'J',n:'jota',e:'🏺',w:'Jarra'},{l:'K',n:'ka',e:'🥝',w:'Kiwi'},{l:'L',n:'ele',e:'🌙',w:'Luna'},
+  {l:'M',n:'eme',e:'🦋',w:'Mariposa'},{l:'N',n:'ene',e:'⛵',w:'Nave'},{l:'Ñ',n:'eñe',e:'🍠',w:'Ñame'},
+  {l:'O',n:'o',e:'🐻',w:'Oso'},{l:'P',n:'pe',e:'🍕',w:'Pizza'},{l:'Q',n:'cu',e:'🧀',w:'Queso'},
+  {l:'R',n:'erre',e:'🐀',w:'Ratón'},{l:'S',n:'ese',e:'🌞',w:'Sol'},{l:'T',n:'te',e:'🌮',w:'Taco'},
+  {l:'U',n:'u',e:'🦄',w:'Unicornio'},{l:'V',n:'uve',e:'🕯️',w:'Vela'},{l:'X',n:'equis',e:'🎺',w:'Xilófono'},
+  {l:'Y',n:'ye',e:'🌿',w:'Yerba'},{l:'Z',n:'zeta',e:'🦓',w:'Zebra'},
+];
+
+// ═══════════════════════════════════════════════════════════════
+// STATE
+// ═══════════════════════════════════════════════════════════════
+let stars=parseInt(localStorage.getItem('km_stars')||'0');
+let activeLevel='N2', activeGroup=null;
+let storyFilter='Todos';
+let activeGame=null, gameScore=0;
+let quizType='syl', quizQs=[], quizIdx=0, quizAnswered=false;
+const progress=JSON.parse(localStorage.getItem('km_progress')||'{}');
+
+function saveProgress(key){
+  progress[key]=(progress[key]||0)+1;
+  localStorage.setItem('km_progress',JSON.stringify(progress));
+}
+
+// ═══════════════════════════════════════════════════════════════
+// NAV
+// ═══════════════════════════════════════════════════════════════
+function go(id){
+  document.querySelectorAll('section').forEach(s=>s.classList.remove('on'));
+  document.querySelectorAll('.nb').forEach(b=>b.classList.remove('on'));
+  document.getElementById(id).classList.add('on');
+  const ids=['home','cards','stories','games','quiz','progress'];
+  const i=ids.indexOf(id);
+  if(i>=0) document.querySelectorAll('.nb')[i].classList.add('on');
+  if(id==='cards'){buildCardLevels();renderCards();}
+  if(id==='stories'){buildStoryLevels();renderStoryGrid();}
+  if(id==='games'){closeGame();}
+  if(id==='quiz'){startQuiz();}
+  if(id==='progress'){renderProgress();}
+}
+document.getElementById('sc').textContent=stars;
+
+// ═══════════════════════════════════════════════════════════════
+// HELPERS
+// ═══════════════════════════════════════════════════════════════
+function allItems(){
+  const all=[];
+  Object.values(LEVELS).forEach(lv=>Object.values(lv.groups).forEach(g=>g.items.forEach(x=>all.push({...x,gc:g.g}))));
+  return all;
+}
+function shuffle(a){return[...a].sort(()=>Math.random()-.5);}
+function rnd(a){return a[Math.floor(Math.random()*a.length)];}
+function awardStar(n=1){
+  stars+=n;localStorage.setItem('km_stars',stars);
+  document.getElementById('sc').textContent=stars;
+  document.getElementById('game-sc').textContent=gameScore;
+}
+function toast(msg){
+  const t=document.getElementById('toast');
+  t.textContent=msg;t.classList.add('on');
+  clearTimeout(t._t);t._t=setTimeout(()=>t.classList.remove('on'),1800);
+}
+function confetti(){
+  const cs=['#FFD166','#FF6B6B','#4ECDC4','#A78BFA','#86EFAC','#F97316'];
+  for(let i=0;i<24;i++){
+    const el=document.createElement('div');el.className='cp';
+    el.style.cssText=`left:${Math.random()*100}vw;background:${cs[~~(Math.random()*cs.length)]};
+      width:${5+Math.random()*9}px;height:${5+Math.random()*9}px;
+      border-radius:${Math.random()>.5?'50%':'2px'};
+      animation-duration:${.8+Math.random()*1.4}s;animation-delay:${Math.random()*.5}s;`;
+    document.body.appendChild(el);setTimeout(()=>el.remove(),2200);
+  }
+}
+
+// ═══════════════════════════════════════════════════════════════
+// CARDS
+// ═══════════════════════════════════════════════════════════════
+function buildCardLevels(){
+  const t=document.getElementById('card-lvls');
+  t.innerHTML=Object.entries(LEVELS).map(([k,v])=>
+    `<div class="lp${k===activeLevel?' on':''}" style="${k===activeLevel?`border-color:${v.color};color:${v.color}`:''};"
+      onclick="setCardLevel('${k}',this,'${v.color}')">${v.label}</div>`
+  ).join('');
+  buildGroupPills();
+}
+function setCardLevel(k,el,c){
+  activeLevel=k;activeGroup=null;
+  document.querySelectorAll('#card-lvls .lp').forEach(b=>{b.classList.remove('on');b.style.borderColor='';b.style.color='';});
+  el.classList.add('on');el.style.borderColor=c;el.style.color=c;
+  buildGroupPills();renderCards();
+}
+function buildGroupPills(){
+  const lv=LEVELS[activeLevel];
+  const p=document.getElementById('card-grps');
+  p.innerHTML=`<div class="lp on" style="border-color:${lv.color};color:${lv.color}" onclick="setGroup(null,this,'${lv.color}')">✨ Todos</div>`
+   +Object.keys(lv.groups).map(g=>`<div class="lp" style="color:${lv.color}" onclick="setGroup('${g}',this,'${lv.color}')">${g}</div>`).join('');
+}
+function setGroup(g,el,c){
+  activeGroup=g;
+  document.querySelectorAll('#card-grps .lp').forEach(b=>{b.classList.remove('on');b.style.borderColor='';});
+  el.classList.add('on');el.style.borderColor=c;
+  renderCards();
+}
+function renderCards(){
+  const lv=LEVELS[activeLevel];
+  let items=[];
+  if(activeGroup&&lv.groups[activeGroup]){
+    items=lv.groups[activeGroup].items.map(x=>({...x,gc:lv.groups[activeGroup].g}));
+  }else{
+    Object.values(lv.groups).forEach(g=>g.items.forEach(x=>items.push({...x,gc:g.g})));
+  }
+  const grid=document.getElementById('cgrid');
+  grid.innerHTML='';
+  items.forEach(item=>{
+    const c=document.createElement('div');
+    c.className=`sc g${item.gc}`;
+    c.innerHTML=`<span class="ss">${item.s}</span><span class="sw">${item.w}</span><span class="se">${item.e}</span>`;
+    c.onclick=()=>{
+      c.classList.toggle('flip');
+      if(c.classList.contains('flip')){awardStar();toast('⭐ +1');saveProgress('cards');}
+    };
+    grid.appendChild(c);
+  });
+}
+
+// ═══════════════════════════════════════════════════════════════
+// STORIES
+// ═══════════════════════════════════════════════════════════════
+function buildStoryLevels(){
+  const lvls=['Todos',...new Set(STORIES.map(s=>s.level))];
+  document.getElementById('story-lvls').innerHTML=lvls.map(l=>
+    `<div class="lp${l===storyFilter?' on':''}" style="${l===storyFilter?'border-color:#4ECDC4;color:#4ECDC4':''}" onclick="setStoryFilter('${l}',this)">${l}</div>`
+  ).join('');
+}
+function setStoryFilter(l,el){
+  storyFilter=l;
+  document.querySelectorAll('#story-lvls .lp').forEach(b=>{b.classList.remove('on');b.style.borderColor='';b.style.color='';});
+  el.classList.add('on');el.style.borderColor='#4ECDC4';el.style.color='#4ECDC4';
+  renderStoryGrid();
+}
+function renderStoryGrid(){
+  const filtered=storyFilter==='Todos'?STORIES:STORIES.filter(s=>s.level===storyFilter);
+  document.getElementById('story-grid').innerHTML=filtered.map(s=>`
+    <div class="scard" onclick="openStory(${s.id})">
+      <span class="se">${s.emoji}</span>
+      <div class="st">${s.title}</div>
+      <div class="sl">${s.level}</div>
+      <span class="sdiff ${s.diff==='Fácil'?'diff1':s.diff==='Medio'?'diff2':'diff3'}">${s.diff}</span>
+    </div>`).join('');
+  document.getElementById('story-grid').style.display='';
+  document.getElementById('story-lvls').style.display='';
+  document.getElementById('story-reader').classList.remove('on');
+}
+function openStory(id){
+  const s=STORIES.find(x=>x.id===id);
+  saveProgress('stories');
+  let qsAnswered=new Array(s.qs.length).fill(false);
+  let correct=0;
+  const qsHtml=s.qs.map((q,qi)=>`
+    <div class="sq" id="sq${qi}">
+      <div class="sqq">${qi+1}. ${q.q} ${q.e}</div>
+      <div class="sq-opts">
+        ${q.opts.map((o,oi)=>`<button class="sqo" id="sqo${qi}_${oi}" onclick="answerSQ(${id},${qi},${oi})">${o}</button>`).join('')}
+      </div>
+      <div class="sq-fb" id="sqfb${qi}"></div>
+    </div>`).join('');
+  document.getElementById('story-content').innerHTML=`
+    <div class="story-title">${s.title}</div>
+    <div class="story-meta">${s.level} · ${s.diff} · ${s.qs.length} preguntas al final</div>
+    <div class="story-progress"><div class="story-progress-fill" id="spf" style="width:0%"></div></div>
+    <div class="story-body">${s.body}</div>
+    <div class="story-qs"><h3>🎯 Preguntas del cuento</h3>${qsHtml}</div>
+    <div id="story-score-wrap"></div>`;
+  document.getElementById('story-grid').style.display='none';
+  document.getElementById('story-lvls').style.display='none';
+  const reader=document.getElementById('story-reader');
+  reader.classList.add('on');
+  reader.scrollIntoView({behavior:'smooth'});
+  // reading progress bar
+  window._storyScroll=()=>{
+    const el=document.getElementById('story-content');
+    if(!el)return;
+    const pct=Math.min(100,(window.scrollY/(document.body.scrollHeight-window.innerHeight))*100);
+    const spf=document.getElementById('spf');
+    if(spf)spf.style.width=pct+'%';
+  };
+  window.addEventListener('scroll',window._storyScroll);
+  window._sqAnswered=qsAnswered;window._sqCorrect=0;window._sqStory=s;
+}
+function answerSQ(sid,qi,oi){
+  const s=window._sqStory;
+  const q=s.qs[qi];
+  if(window._sqAnswered[qi])return;
+  window._sqAnswered[qi]=true;
+  const fb=document.getElementById(`sqfb${qi}`);
+  document.querySelectorAll(`#sq${qi} .sqo`).forEach(b=>b.disabled=true);
+  if(oi===q.ans){
+    document.getElementById(`sqo${qi}_${oi}`).classList.add('ok');
+    fb.textContent='✅ ¡Correcto!';fb.style.color='var(--mint)';
+    window._sqCorrect++;awardStar();confetti();
+  }else{
+    document.getElementById(`sqo${qi}_${oi}`).classList.add('bad');
+    document.getElementById(`sqo${qi}_${q.ans}`).classList.add('ok');
+    fb.textContent='❌ Era: '+q.opts[q.ans];fb.style.color='#FCA5A5';
+  }
+  if(window._sqAnswered.every(Boolean)){
+    const total=s.qs.length;const c=window._sqCorrect;
+    const msg=c===total?'🏆 ¡Perfecto!':c>=total/2?'⭐ ¡Bien hecho!':'💪 ¡Sigue practicando!';
+    document.getElementById('story-score-wrap').innerHTML=`
+      <div class="story-score"><h4>${msg}</h4><p>${c} de ${total} preguntas correctas · +${c} estrellas ganadas</p></div>`;
+    window.removeEventListener('scroll',window._storyScroll);
+  }
+}
+function closeStory(){
+  window.removeEventListener('scroll',window._storyScroll||function(){});
+  renderStoryGrid();
+}
+
+// ═══════════════════════════════════════════════════════════════
+// GAMES
+// ═══════════════════════════════════════════════════════════════
+function launchGame(type){
+  activeGame=type;gameScore=0;
+  document.getElementById('games-menu').style.display='none';
+  const ga=document.getElementById('game-area');ga.classList.add('on');
+  document.getElementById('game-sc').textContent=0;
+  const titles={puzzle:'🧩 Arma la Palabra',complete:'✏️ Completa la Sílaba',order:'🔀 Ordena las Sílabas',memory:'🃏 Memoria',soup:'🔍 Sopa de Sílabas'};
+  document.getElementById('game-title').textContent=titles[type];
+  const gb=document.getElementById('game-body');
+  if(type==='puzzle')initPuzzle(gb);
+  else if(type==='complete')initComplete(gb);
+  else if(type==='order')initOrder(gb);
+  else if(type==='memory')initMemory(gb);
+  else if(type==='soup')initSoup(gb);
+}
+function closeGame(){
+  activeGame=null;
+  document.getElementById('games-menu').style.display='';
+  document.getElementById('game-area').classList.remove('on');
+  document.getElementById('game-body').innerHTML='';
+}
+function gameAward(n=1){
+  gameScore+=n;stars+=n;
+  localStorage.setItem('km_stars',stars);
+  document.getElementById('sc').textContent=stars;
+  document.getElementById('game-sc').textContent=gameScore;
+  saveProgress('games');
+}
+function nextBtn(fn,label='▶ Siguiente'){
+  return `<button onclick="${fn}" style="background:linear-gradient(135deg,var(--gold),#FF8E53);color:#1a1a1a;border:none;border-radius:50px;padding:10px 28px;font-weight:900;font-size:.95rem;cursor:pointer;margin-top:16px;transition:all .2s;" onmouseover="this.style.transform='scale(1.05)'" onmouseout="this.style.transform=''">${label}</button>`;
+}
+
+// — GAME 1: ARMA LA PALABRA —
+function initPuzzle(gb){
+  const items=shuffle(allItems().filter(x=>x.w.length>=5)).slice(0,1);
+  const item=items[0];
+  const word=item.w.replace(/[A-ZÁÉÍÓÚÑ]/g,m=>m.toLowerCase()).toLowerCase();
+  // split into syllables by uppercase markers
+  const syls=item.w.split(/(?=[A-ZÁÉÍÓÚ])/).filter(Boolean).map(s=>s.toLowerCase());
+  if(syls.length<2){initPuzzle(gb);return;}
+  const shuf=shuffle([...syls]);
+  let placed=new Array(syls.length).fill(null);
+  gb.innerHTML=`<div class="puzzle-area">
+    <div style="font-size:.9rem;color:var(--muted);margin-bottom:8px">Forma la palabra del emoji:</div>
+    <div class="puzzle-hint">${item.e}</div>
+    <div style="font-size:.8rem;color:var(--muted);margin-bottom:12px">Pista: ${syls.length} sílabas</div>
+    <div class="puzzle-slots" id="pslots">
+      ${syls.map((_,i)=>`<div class="pslot" id="psl${i}" onclick="removeTile(${i})"></div>`).join('')}
+    </div>
+    <div class="puzzle-tiles" id="ptiles">
+      ${shuf.map((s,i)=>`<div class="ptile g${i%20}" id="pt${i}" onclick="placeTile('${s}',${i})">${s}</div>`).join('')}
+    </div>
+    <div id="pfb" style="margin-top:16px;font-size:1rem;font-weight:800;min-height:28px;"></div>
+    <div id="pnext"></div>
+  </div>`;
+  window._puz={syls,shuf,placed,item};
+}
+function placeTile(s,ti){
+  const p=window._puz;
+  const tile=document.getElementById('pt'+ti);
+  if(tile.classList.contains('used'))return;
+  const slot=p.placed.indexOf(null);
+  if(slot<0)return;
+  p.placed[slot]=s;
+  tile.classList.add('used');
+  const sl=document.getElementById('psl'+slot);
+  sl.textContent=s;sl.classList.add('filled');
+  sl.dataset.ti=ti;
+  if(p.placed.every(x=>x!==null)){
+    const word=p.placed.join('');
+    const correct=p.syls.join('');
+    const fb=document.getElementById('pfb');
+    if(word===correct){
+      fb.textContent='🎉 ¡Correcto! +2 ⭐';fb.style.color='var(--mint)';
+      gameAward(2);confetti();
+    }else{
+      fb.textContent='❌ No es correcto. La palabra es: '+correct;fb.style.color='#FCA5A5';
+    }
+    document.getElementById('pnext').innerHTML=nextBtn('initPuzzle(document.getElementById("game-body"))');
+  }
+}
+function removeTile(si){
+  const p=window._puz;
+  if(p.placed[si]===null)return;
+  const sl=document.getElementById('psl'+si);
+  const ti=sl.dataset.ti;
+  document.getElementById('pt'+ti).classList.remove('used');
+  p.placed[si]=null;sl.textContent='';sl.classList.remove('filled');delete sl.dataset.ti;
+}
+
+// — GAME 2: COMPLETA LA SÍLABA —
+function initComplete(gb){
+  const items=shuffle(allItems()).slice(0,1)[0];
+  const word=items.w;
+  const syl=items.s;
+  const blank=word.replace(syl.toUpperCase(),'___');
+  const wrong=shuffle(allItems().filter(x=>x.s!==syl)).slice(0,3).map(x=>x.s);
+  const opts=shuffle([syl,...wrong]);
+  gb.innerHTML=`<div class="complete-area">
+    <div style="font-size:.9rem;color:var(--muted);margin-bottom:8px">¿Qué sílaba completa la palabra?</div>
+    <div style="font-size:3rem;margin:10px 0">${items.e}</div>
+    <div class="complete-word">${blank}</div>
+    <div class="complete-opts">
+      ${opts.map((o,i)=>`<div class="copt g${i*3}" onclick="checkComplete('${o}','${syl}',this)">${o}</div>`).join('')}
+    </div>
+    <div id="cfb" style="margin-top:16px;font-weight:800;font-size:1rem;min-height:28px;"></div>
+    <div id="cnext"></div>
+  </div>`;
+}
+function checkComplete(sel,correct,el){
+  document.querySelectorAll('.copt').forEach(b=>b.style.pointerEvents='none');
+  const fb=document.getElementById('cfb');
+  if(sel===correct){
+    el.classList.add('ok');fb.textContent='✅ ¡Muy bien! +1 ⭐';fb.style.color='var(--mint)';
+    gameAward(1);confetti();
+  }else{
+    el.classList.add('bad');fb.textContent='❌ La respuesta era: '+correct;fb.style.color='#FCA5A5';
+    document.querySelectorAll('.copt').forEach(b=>{if(b.textContent===correct)b.classList.add('ok');});
+  }
+  document.getElementById('cnext').innerHTML=nextBtn('initComplete(document.getElementById("game-body"))');
+}
+
+// — GAME 3: ORDENA LAS SÍLABAS —
+function initOrder(gb){
+  const item=rnd(allItems().filter(x=>{
+    const s=x.w.split(/(?=[A-ZÁÉÍÓÚ])/).filter(Boolean);return s.length>=3;
+  }));
+  if(!item){initOrder(gb);return;}
+  const syls=item.w.split(/(?=[A-ZÁÉÍÓÚ])/).filter(Boolean).map(s=>s.toLowerCase());
+  const shuf=shuffle([...syls]);
+  let placed=new Array(syls.length).fill(null);
+  gb.innerHTML=`<div class="order-area">
+    <div style="font-size:.9rem;color:var(--muted);margin-bottom:4px">Ordena las sílabas para formar la palabra del emoji:</div>
+    <div class="order-hint">${item.e}</div>
+    <div class="order-clue">${syls.length} sílabas</div>
+    <div class="order-slots">
+      ${syls.map((_,i)=>`<div class="oslot" id="osl${i}" onclick="removeOTile(${i})"></div>`).join('')}
+    </div>
+    <div class="order-opts">
+      ${shuf.map((s,i)=>`<div class="otile g${i*4}" id="ot${i}" onclick="placeOTile('${s}',${i})">${s}</div>`).join('')}
+    </div>
+    <div id="ofb" style="margin-top:16px;font-weight:800;min-height:28px;"></div>
+    <div id="onext"></div>
+  </div>`;
+  window._ord={syls,shuf,placed,item};
+}
+function placeOTile(s,ti){
+  const p=window._ord;
+  const tile=document.getElementById('ot'+ti);
+  if(tile.classList.contains('used'))return;
+  const slot=p.placed.indexOf(null);if(slot<0)return;
+  p.placed[slot]=s;tile.classList.add('used');
+  const sl=document.getElementById('osl'+slot);sl.textContent=s;sl.classList.add('filled');sl.dataset.ti=ti;
+  if(p.placed.every(x=>x!==null)){
+    const word=p.placed.join(''),correct=p.syls.join('');
+    const fb=document.getElementById('ofb');
+    if(word===correct){fb.textContent='🎉 ¡Perfecto! +2 ⭐';fb.style.color='var(--mint)';gameAward(2);confetti();}
+    else{fb.textContent='❌ Era: '+correct;fb.style.color='#FCA5A5';}
+    document.getElementById('onext').innerHTML=nextBtn('initOrder(document.getElementById("game-body"))');
+  }
+}
+function removeOTile(si){
+  const p=window._ord;if(p.placed[si]===null)return;
+  const sl=document.getElementById('osl'+si);const ti=sl.dataset.ti;
+  document.getElementById('ot'+ti).classList.remove('used');
+  p.placed[si]=null;sl.textContent='';sl.classList.remove('filled');delete sl.dataset.ti;
+}
+
+// — GAME 4: MEMORIA —
+function initMemory(gb){
+  const pool=shuffle(allItems()).slice(0,6);
+  const cards=[...pool.map(x=>({...x,type:'syl'})),...pool.map(x=>({...x,type:'emoji'}))];
+  const shuffled=shuffle(cards);
+  let flipped=[],matched=[],lockBoard=false;
+  const cols=Math.ceil(Math.sqrt(shuffled.length));
+  gb.innerHTML=`<div style="text-align:center;margin-bottom:12px;color:var(--muted);font-size:.9rem">Encuentra los pares: sílaba ↔ emoji</div>
+    <div class="memory-grid" style="grid-template-columns:repeat(${cols},70px);max-width:${cols*82}px;margin:0 auto" id="mgrid"></div>
+    <div id="mfb" style="text-align:center;margin-top:14px;font-weight:800;min-height:28px;"></div>`;
+  const mg=document.getElementById('mgrid');
+  shuffled.forEach((card,i)=>{
+    const d=document.createElement('div');d.className='mcard';
+    d.innerHTML=`<span class="mfront">${card.type==='syl'?card.s:card.e}</span>`;
+    d.dataset.key=card.s;d.dataset.type=card.type;d.dataset.idx=i;
+    d.onclick=()=>{
+      if(lockBoard||d.classList.contains('matched')||d.classList.contains('revealed')&&flipped.includes(i))return;
+      d.classList.add('revealed');flipped.push(i);
+      if(flipped.length===2){
+        lockBoard=true;
+        const [a,b]=flipped.map(idx=>document.querySelector(`[data-idx="${idx}"]`));
+        if(a.dataset.key===b.dataset.key&&a.dataset.type!==b.dataset.type){
+          setTimeout(()=>{a.classList.add('matched');b.classList.add('matched');matched.push(a.dataset.key,b.dataset.key);flipped=[];lockBoard=false;gameAward(2);confetti();
+            if(matched.length===shuffled.length){document.getElementById('mfb').innerHTML='🏆 ¡Ganaste! '+nextBtn('initMemory(document.getElementById("game-body"))');}
+          },500);
+        }else{setTimeout(()=>{a.classList.remove('revealed');b.classList.remove('revealed');flipped=[];lockBoard=false;},900);}
+      }
+    };
+    mg.appendChild(d);
+  });
+}
+
+// — GAME 5: SOPA DE SÍLABAS —
+function initSoup(gb){
+  const SIZE=8;const pool=shuffle(allItems()).slice(0,5);
+  const wordList=pool.map(x=>x.s.toUpperCase());
+  let grid=Array.from({length:SIZE},()=>Array(SIZE).fill(''));
+  const directions=[[0,1],[1,0],[1,1]];
+  const placed=[];
+  wordList.forEach(word=>{
+    let ok=false,tries=0;
+    while(!ok&&tries<80){
+      tries++;
+      const [dr,dc]=directions[~~(Math.random()*directions.length)];
+      const r=~~(Math.random()*SIZE),c=~~(Math.random()*SIZE);
+      if(r+dr*(word.length-1)>=SIZE||c+dc*(word.length-1)>=SIZE)continue;
+      let canPlace=true;
+      for(let i=0;i<word.length;i++){if(grid[r+dr*i][c+dc*i]!==''&&grid[r+dr*i][c+dc*i]!==word[i]){canPlace=false;break;}}
+      if(canPlace){for(let i=0;i<word.length;i++)grid[r+dr*i][c+dc*i]=word[i];placed.push({word,r,c,dr,dc});ok=true;}
+    }
+  });
+  const letters='BCDFGHJKLMNPQRSTVWXYZ';
+  for(let r=0;r<SIZE;r++)for(let c=0;c<SIZE;c++)if(grid[r][c]==='')grid[r][c]=letters[~~(Math.random()*letters.length)];
+  let sel=[],foundWords=[];
+  gb.innerHTML=`<div class="soup-container">
+    <div class="soup-grid" id="sgrid" style="grid-template-columns:repeat(${SIZE},36px)"></div>
+    <div>
+      <div style="font-weight:800;color:var(--gold);margin-bottom:10px;">Encuentra:</div>
+      <div class="soup-words" id="sword">
+        ${wordList.map(w=>`<div class="sw-item" id="sw-${w}">${w.toLowerCase()}</div>`).join('')}
+      </div>
+      <div id="soup-fb" style="margin-top:14px;font-weight:800;min-height:28px;"></div>
+    </div>
+  </div>`;
+  const sg=document.getElementById('sgrid');
+  for(let r=0;r<SIZE;r++)for(let c=0;c<SIZE;c++){
+    const d=document.createElement('div');d.className='soup-cell';d.textContent=grid[r][c];
+    d.dataset.r=r;d.dataset.c=c;
+    d.onclick=()=>{
+      const key=`${r},${c}`;
+      if(sel.find(s=>s.key===key)){sel=sel.filter(s=>s.key!==key);d.classList.remove('selected');return;}
+      sel.push({r,c,key,el:d});d.classList.add('selected');
+      const found=placed.find(p=>{
+        if(sel.length!==p.word.length)return false;
+        return p.word.split('').every((_,i)=>sel.find(s=>s.r===p.r+p.dr*i&&s.c===p.c+p.dc*i));
+      });
+      if(found&&!foundWords.includes(found.word)){
+        foundWords.push(found.word);
+        sel.forEach(s=>{s.el.classList.remove('selected');s.el.classList.add('found');});
+        sel=[];
+        document.getElementById('sw-'+found.word).classList.add('found');
+        gameAward(3);confetti();
+        if(foundWords.length===wordList.length){document.getElementById('soup-fb').innerHTML='🏆 ¡Encontraste todas! '+nextBtn('initSoup(document.getElementById("game-body"))');}
+      }
+    };
+    sg.appendChild(d);
+  }
+}
+
+// ═══════════════════════════════════════════════════════════════
+// QUIZ
+// ═══════════════════════════════════════════════════════════════
+function setQT(t,btn){
+  quizType=t;document.querySelectorAll('.qzt').forEach(b=>b.classList.remove('on'));btn.classList.add('on');startQuiz();
+}
+function buildQs(){
+  const all=allItems();
+  if(quizType==='syl'){
+    return shuffle(all).slice(0,12).map(item=>{
+      const wrong=shuffle(all.filter(x=>x.s!==item.s)).slice(0,3);
+      const opts=shuffle([item.s,...wrong.map(w=>w.s)]);
+      return{q:'¿Qué sílaba tiene esta palabra?',qe:item.w,e:item.e,opts,ans:opts.indexOf(item.s)};
+    });
+  }
+  if(quizType==='word'){
+    return shuffle(all).slice(0,12).map(item=>{
+      const wrong=shuffle(all.filter(x=>x.s!==item.s)).slice(0,3);
+      const opts=shuffle([item.w,...wrong.map(w=>w.w)]);
+      return{q:`La sílaba <b style="color:var(--gold);font-size:1.3em">${item.s}</b> está en...`,e:item.e,opts,ans:opts.indexOf(item.w)};
+    });
+  }
+  if(quizType==='story'){
+    const qs=[];STORIES.forEach(s=>s.qs.forEach(q=>qs.push(q)));return shuffle(qs).slice(0,12);
+  }
+  if(quizType==='alpha'){
+    return shuffle(ALPHA).slice(0,12).map(a=>{
+      const wrong=shuffle(ALPHA.filter(x=>x.l!==a.l)).slice(0,3);
+      const opts=shuffle([a.w,...wrong.map(w=>w.w)]);
+      return{q:`¿Qué palabra empieza con <b style="color:var(--lavender);font-size:1.4em">${a.l}</b>?`,e:a.e,opts,ans:opts.indexOf(a.w)};
+    });
+  }
+}
+function startQuiz(){quizQs=buildQs();quizIdx=0;quizAnswered=false;renderQ();}
+function renderQ(){
+  document.getElementById('qfill').style.width=(quizIdx/quizQs.length*100)+'%';
+  if(quizIdx>=quizQs.length){showQResult();return;}
+  const q=quizQs[quizIdx];
+  document.getElementById('quiz-area').innerHTML=`
+    <div class="qz-card">
+      <div class="qz-n">Pregunta ${quizIdx+1} de ${quizQs.length}</div>
+      <div class="qz-q">${q.q}</div>
+      ${q.qe?`<div style="font-size:.95rem;color:var(--muted);margin:4px 0">${q.qe}</div>`:''}
+      <span class="qz-emoji">${q.e||'❓'}</span>
+      <div class="qz-opts">${q.opts.map((o,i)=>`<button class="qzo" onclick="answerQ(${i})">${o}</button>`).join('')}</div>
+      <div class="qz-fb" id="qfb"></div>
+    </div>`;
+  quizAnswered=false;
+}
+function answerQ(idx){
+  if(quizAnswered)return;quizAnswered=true;
+  const q=quizQs[quizIdx];
+  document.querySelectorAll('.qzo').forEach(b=>b.disabled=true);
+  const fb=document.getElementById('qfb');
+  if(idx===q.ans){
+    document.querySelectorAll('.qzo')[idx].classList.add('ok');
+    fb.textContent='🎉 ¡Correcto! +1 ⭐';fb.style.color='var(--mint)';
+    awardStar();confetti();saveProgress('quiz');
+  }else{
+    document.querySelectorAll('.qzo')[idx].classList.add('bad');
+    document.querySelectorAll('.qzo')[q.ans].classList.add('ok');
+    fb.textContent='La correcta era: '+q.opts[q.ans];fb.style.color='#FCA5A5';
+  }
+  setTimeout(()=>{quizIdx++;renderQ();},1500);
+}
+function showQResult(){
+  document.getElementById('qfill').style.width='100%';
+  document.getElementById('quiz-area').innerHTML=`
+    <div class="qz-result">
+      <span class="be">🏆</span>
+      <h2>¡Completado!</h2>
+      <p>Terminaste ${quizQs.length} preguntas.<br>Total de estrellas: <b>${stars}</b> ⭐</p>
+      <button class="btn-gold" onclick="startQuiz()">🔄 Jugar otra vez</button>
+    </div>`;
+  confetti();setTimeout(confetti,400);
+}
+
+// ═══════════════════════════════════════════════════════════════
+// PROGRESS
+// ═══════════════════════════════════════════════════════════════
+function renderProgress(){
+  const totalSyls=allItems().length;
+  const statData=[
+    {e:'⭐',label:'Estrellas',val:stars},
+    {e:'🃏',label:'Tarjetas tocadas',val:progress.cards||0},
+    {e:'📖',label:'Cuentos leídos',val:progress.stories||0},
+    {e:'🎮',label:'Juegos jugados',val:progress.games||0},
+    {e:'🎯',label:'Pruebas respondidas',val:progress.quiz||0},
+  ];
+  document.getElementById('stat-cards').innerHTML=statData.map(s=>`
+    <div style="background:var(--card2);border:2px solid rgba(255,255,255,.06);border-radius:var(--r);padding:20px;text-align:center;">
+      <div style="font-size:2rem;margin-bottom:6px">${s.e}</div>
+      <div style="font-family:'Righteous',cursive;font-size:1.6rem;color:var(--gold)">${s.val}</div>
+      <div style="font-size:.8rem;color:var(--muted);margin-top:4px">${s.label}</div>
+    </div>`).join('');
+  const levels=[
+    {l:'Vocales',pct:Math.min(100,(progress.cards||0)*5),c:'#3B82F6'},
+    {l:'Sílabas Simples',pct:Math.min(100,(progress.cards||0)*2),c:'#10B981'},
+    {l:'Sílabas Trabadas',pct:Math.min(100,(progress.cards||0)),c:'#F59E0B'},
+    {l:'Inversas & Dígrafos',pct:Math.min(100,Math.max(0,(progress.cards||0)-20)*2),c:'#EF4444'},
+    {l:'Diptongos',pct:Math.min(100,Math.max(0,(progress.cards||0)-40)*2),c:'#A78BFA'},
+    {l:'Cuentos Largos',pct:Math.min(100,(progress.stories||0)*20),c:'#4ECDC4'},
+  ];
+  document.getElementById('prog-bars').innerHTML=`<h3 style="font-family:'Righteous',cursive;color:var(--text);margin-bottom:20px;">📈 Niveles del Método KIMON MSP</h3>`
+   +levels.map(lv=>`<div class="prog-bar-wrap">
+    <div class="prog-label"><span>${lv.l}</span><span style="color:${lv.c}">${lv.pct}%</span></div>
+    <div class="prog-bar"><div class="prog-fill" style="width:${lv.pct}%;background:${lv.c}"></div></div>
+  </div>`).join('');
+}
+
+// INIT
+buildCardLevels();renderCards();
+buildStoryLevels();renderStoryGrid();
+startQuiz();
+</script>
+<section id="level">
+<h2 class="stitle">🌟 Mi Nivel KIMON</h2>
+<p class="ssub">Tu progreso en el Método KIMON MSP</p>
+<div id="level-wrap"></div>
+</section>
+</body>
+</html>
+function renderLevel(){
+  const data=[
+    {lv:'① Vocales',prog:Math.min(100,(progress.cards||0)*5),next:'20 tarjetas tocadas'},
+    {lv:'② Sílabas Directas',prog:Math.min(100,(progress.cards||0)*2),next:'40 tarjetas · 1 cuento'},
+    {lv:'③ Sílabas Trabadas',prog:Math.min(100,(progress.cards||0)),next:'60 tarjetas · 2 cuentos'},  
+    {lv:'④ Inversas & Dígrafos',prog:Math.min(100,Math.max(0,(progress.cards||0)-20)*2),next:'80 tarjetas · 3 cuentos'}, 
+    {lv:'⑤ Complejas & Diptongos',prog:Math.min(100,Math.max(0,(progress.cards||0)-40)*2),next:'100 tarjetas · 4 cuentos'},
+  ];
+  const stories=progress.stories||0;
+  let lvl=null;
+  if(stories>=4)lvl='¡Completaste KIMON! 🎉👑';
+  else if(stories===3)lvl=data[4].lv;
+  else if(stories===2)lvl=data[3].lv; 
+  else if(stories===1)lvl=data[2].lv;
+  else if(progress.cards>20)lvl=data[1].lv;
+  else lvl=data[0].lv;
+
+  document.getElementById('level-wrap').innerHTML=`
+    <div style="background:linear-gradient(135deg,var(--lavender),var(--gold));padding:24px 20px;border-radius:var(--r);max-width:420px;margin:0 auto 30px;text-align:center;">  
+      <div style="font-family:'Righteous',cursive;font-size:2rem;color:white">Tu Nivel: ${lvl}</div>
+    </div>
+    <div>${data.map(d=>`
+      <h3 style="font-family:'Righteous',cursive;font-size:1.2rem;color:var(--gold);margin:20px 0 10px;">${d.lv}</h3>  
+      <div style="background:var(--card2);padding:18px;border-radius:var(--r);">
+        <div class="prog-label"><span>Progreso</span><span>${d.prog}%</span></div>
+        <div class="prog-bar">
+          <div class="prog-fill" style="width:${d.prog}%;background:linear-gradient(90deg,var(--lavender),var(--gold))"></div>  
+        </div>
+        <div style="margin-top:10px;color:var(--muted);font-size:.85rem">Siguiente: ${d.next}</div>
+      </div>  
+    `).join('')}</div>`;
+}
